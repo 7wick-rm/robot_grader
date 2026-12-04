@@ -1,0 +1,31 @@
+INFO: maze_solver: Starting controller: python3 -u maze_solver.py
+INFO: grader_supervisor: Starting controller: python3 -u grader_supervisor.py
+raw t=0.26 w_cmd=+0.0 gx=-1.2 gy=0.0 gz=0.0
+raw t=0.51 w_cmd=+0.0 gx=-0.2 gy=0.0 gz=0.0
+raw t=0.77 w_cmd=+0.0 gx=-0.0 gy=0.0 gz=0.0
+raw t=1.02 w_cmd=+1.0 gx=-0.0 gy=0.0 gz=0.0
+raw t=1.28 w_cmd=+1.0 gx=0.1 gy=-2.5 gz=6726.8
+raw t=1.54 w_cmd=+1.0 gx=0.5 gy=1.4 gz=6711.9
+raw t=1.79 w_cmd=+1.0 gx=-0.2 gy=1.9 gz=6688.4
+raw t=2.05 w_cmd=+1.0 gx=-0.3 gy=-1.3 gz=6649.9
+raw t=2.30 w_cmd=+1.0 gx=0.2 gy=-1.1 gz=6673.4
+raw t=2.56 w_cmd=+1.0 gx=0.0 gy=2.2 gz=6717.4
+raw t=2.82 w_cmd=+1.0 gx=-0.3 gy=-0.8 gz=6659.6
+raw t=3.07 w_cmd=-1.0 gx=-0.1 gy=-2.6 gz=-6782.8
+raw t=3.33 w_cmd=-1.0 gx=-0.3 gy=1.8 gz=-6699.9
+raw t=3.58 w_cmd=-1.0 gx=0.2 gy=0.7 gz=-6718.3
+raw t=3.84 w_cmd=-1.0 gx=-0.0 gy=-1.3 gz=-6703.6
+raw t=4.10 w_cmd=-1.0 gx=0.0 gy=1.7 gz=-6696.0
+raw t=4.35 w_cmd=-1.0 gx=0.4 gy=-0.1 gz=-6680.6
+raw t=4.61 w_cmd=-1.0 gx=-0.1 gy=-2.8 gz=-6717.0
+raw t=4.86 w_cmd=-1.0 gx=-0.3 gy=1.7 gz=-6678.4
+raw t=5.12 w_cmd=+0.0 gx=0.0 gy=1.7 gz=24.6
+raw t=5.38 w_cmd=+0.0 gx=0.0 gy=-3.0 gz=4.1
+raw t=5.63 w_cmd=+0.0 gx=0.0 gy=0.5 gz=0.7
+raw t=5.89 w_cmd=+0.0 gx=0.0 gy=2.6 gz=0.1
+raw t=6.14 w_cmd=+0.0 gx=0.0 gy=-0.7 gz=0.0
+raw t=6.40 w_cmd=+0.0 gx=0.0 gy=-0.4 gz=0.0
+raw t=6.66 w_cmd=+0.0 gx=0.0 gy=-0.2 gz=0.0
+raw t=6.91 w_cmd=+0.0 gx=0.0 gy=-0.1 gz=0.0
+INFO: maze_solver: Terminating.
+INFO: grader_supervisor: Terminating.

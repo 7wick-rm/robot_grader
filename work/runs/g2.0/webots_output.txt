@@ -1,0 +1,41 @@
+INFO: maze_solver: Starting controller: python3 -u maze_solver.py
+INFO: grader_supervisor: Starting controller: python3 -u grader_supervisor.py
+gyro_int: x=0.121 y=15.201 z=0.008
+gyro_int: x=0.009 y=-3.989 z=0.008
+gyro_int: x=-0.001 y=10.225 z=0.006
+gyro_int: x=-0.002 y=-5.919 z=0.006
+gyro_int: x=-0.002 y=14.162 z=0.006
+gyro_int: x=-0.002 y=-4.979 z=0.006
+gyro_int: x=-0.002 y=4.463 z=0.006
+gyro_int: x=-0.002 y=8.015 z=0.006
+gyro_int: x=-0.002 y=-6.904 z=0.006
+gyro_int: x=-39.260 y=-26.246 z=2591.148
+gyro_int: x=-33.159 y=3.895 z=6917.742
+gyro_int: x=-32.734 y=2.934 z=10774.398
+gyro_int: x=-32.723 y=2.947 z=10742.843
+gyro_int: x=-32.722 y=3.518 z=10739.384
+gyro_int: x=-32.722 y=2.621 z=10739.006
+gyro_int: x=-32.722 y=3.109 z=10738.965
+gyro_int: x=-32.722 y=3.106 z=10738.960
+gyro_int: x=-32.722 y=3.104 z=10738.960
+gyro_int: x=-32.722 y=3.104 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+gyro_int: x=-32.722 y=3.103 z=10738.960
+INFO: maze_solver: Terminating.
+INFO: grader_supervisor: Terminating.

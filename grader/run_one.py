@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--out", required=True, help="output folder for this run")
     ap.add_argument("--wall-timeout", type=int, default=300)
     ap.add_argument("--sim-time", type=float, default=120)
+    ap.add_argument("--start", default=None, help="x,y,yaw start pose, e.g. 0.9,0,0")
     a = ap.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -41,6 +42,11 @@ def main():
     text = world.read_text()
     assert "E-puck {" in text, "E-puck node not found"
     text = text.replace("E-puck {", "DEF E_PUCK E-puck {", 1) + SUPERVISOR_NODE
+    if a.start:
+        sx, sy, syaw = a.start.split(",")
+        old = "translation -1.5 0 0.001"
+        assert old in text, "start translation not found"
+        text = text.replace(old, f"translation {sx} {sy} 0.001\n  rotation 0 0 1 {syaw}", 1)
     world.write_text(text)
 
     results = out / "results.json"

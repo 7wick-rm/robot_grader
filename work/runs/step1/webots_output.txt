@@ -1,0 +1,25 @@
+INFO: maze_solver: Starting controller: python3 -u maze_solver.py
+INFO: grader_supervisor: Starting controller: python3 -u grader_supervisor.py
+pose: x=-1.477 y=0.000 phi=0.000
+pose: x=-1.451 y=0.000 phi=0.000
+pose: x=-1.426 y=0.000 phi=0.000
+pose: x=-1.400 y=0.000 phi=0.000
+pose: x=-1.375 y=0.000 phi=0.000
+pose: x=-1.349 y=0.000 phi=0.000
+pose: x=-1.324 y=0.000 phi=0.000
+pose: x=-1.298 y=0.000 phi=0.000
+pose: x=-1.273 y=0.000 phi=0.000
+pose: x=-1.262 y=0.000 phi=0.193
+pose: x=-1.262 y=0.000 phi=0.510
+pose: x=-1.262 y=0.000 phi=0.832
+pose: x=-1.262 y=0.000 phi=1.154
+pose: x=-1.262 y=0.000 phi=1.471
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+pose: x=-1.262 y=0.000 phi=1.570
+INFO: maze_solver: Terminating.
+INFO: grader_supervisor: Terminating.
