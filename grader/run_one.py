@@ -1,5 +1,5 @@
-import re
-import argparse, json, os, shutil, subprocess, signal
+"""Run one submission headless in Webots and collect ground-truth results."""
+import argparse, json, os, re, shutil, signal, subprocess
 from pathlib import Path
 
 SUPERVISOR_NODE = '''
@@ -10,14 +10,17 @@ Robot {
 }
 '''
 
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True, help="webots-maze folder")
     ap.add_argument("--controller", required=True, help="student .py file")
     ap.add_argument("--out", required=True, help="output folder for this run")
-    ap.add_argument("--wall-timeout", type=int, default=300)
-    ap.add_argument("--sim-time", type=float, default=120)
-    ap.add_argument("--start", default=None, help="x,y,yaw start pose, e.g. 0.9,0,0")
+    ap.add_argument("--wall-timeout", type=int, default=600, help="real seconds")
+    ap.add_argument("--sim-time", type=float, default=120, help="simulated seconds")
+    ap.add_argument("--stuck-s", type=float, default=30, help="simulated seconds")
+    ap.add_argument("--start", default=None,
+                    help="x,y,yaw start pose; for negatives use --start=-1.5,0,0")
     a = ap.parse_args()
 
     here = Path(__file__).resolve().parent
@@ -27,17 +30,13 @@ def main():
     run = out / "project"
     shutil.copytree(a.project, run)
 
-    # supervisor controller
     sdir = run / "controllers" / "grader_supervisor"
     sdir.mkdir(parents=True, exist_ok=True)
     shutil.copy(here / "supervisor" / "grader_supervisor.py", sdir)
-
-    # student controller
     cdir = run / "controllers" / "maze_solver"
     cdir.mkdir(parents=True, exist_ok=True)
     shutil.copy(a.controller, cdir / "maze_solver.py")
 
-    # world: name the e-puck and add the supervisor robot
     world = run / "worlds" / "e-puck_maze.wbt"
     text = world.read_text()
     assert "E-puck {" in text, "E-puck node not found"
@@ -51,10 +50,10 @@ def main():
 
     results = out / "results.json"
     log = out / "webots_output.txt"
-    env = dict(os.environ, GRADER_RESULTS=str(results), GRADER_MAX_TIME=str(a.sim_time))
+    env = dict(os.environ, GRADER_RESULTS=str(results),
+               GRADER_MAX_TIME=str(a.sim_time), GRADER_STUCK_S=str(a.stuck_s))
     cmd = ["xvfb-run", "-a", "webots", "--mode=fast", "--no-rendering",
            "--batch", "--stdout", "--stderr", str(world)]
-
     with open(log, "w") as lf:
         p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT,
                              env=env, start_new_session=True)
@@ -63,21 +62,26 @@ def main():
             run_status = "finished"
         except subprocess.TimeoutExpired:
             os.killpg(os.getpgid(p.pid), signal.SIGKILL)
-            run_status = "killed_wall_timeout"
+            run_status = "wall_timeout"
 
     log_text = log.read_text(errors="replace")
     crashed = bool(re.search(r"exited with status:\s*[1-9]", log_text)) or "Traceback" in log_text
 
     if results.exists():
         data = json.loads(results.read_text())
-        if crashed and data["status"] != "success":
-            data["status"] = "crashed"
-            results.write_text(json.dumps(data))
-        print("RESULT:", data["status"], "| time:", data["goal_time"],
-              "| path:", data["path_length_m"], "m | poses:", len(data["poses"]))
+        status = data["status"]
+        if status == "running":                      # the supervisor never finished
+            status = "crashed" if crashed else ("wall_timeout" if run_status != "finished" else "aborted")
+        elif crashed and status != "success":
+            status = "crashed"
+        data["status"] = status
+        results.write_text(json.dumps(data))
+        print("RESULT:", status, "| goal_time:", data["goal_time"], "| end:", data["end_time"],
+              "| path:", data["path_length_m"], "m")
     else:
         print("NO RESULT FILE:", "crashed" if crashed else run_status)
     print("Console log:", log)
+
 
 if __name__ == "__main__":
     main()
