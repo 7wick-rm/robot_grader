@@ -1,6 +1,5 @@
 INFO: maze_solver: Starting controller: python3 -u maze_solver.py
 INFO: grader_supervisor: Starting controller: python3 -u grader_supervisor.py
-cam red_px=0
-cam nonred: closest-to-red ratio max(g,b)/r = 0.62
+cam loop=461 cx=24.63 | numpy=461 cx=24.63
 INFO: maze_solver: Terminating.
 INFO: grader_supervisor: Terminating.

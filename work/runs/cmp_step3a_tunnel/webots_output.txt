@@ -1,0 +1,709 @@
+INFO: maze_solver: Starting controller: python3 -u maze_solver.py
+INFO: grader_supervisor: Starting controller: python3 -u grader_supervisor.py
+state: find_wall pose: x=-1.483 y=0.000 phi=0.000 left=70 front=66 red=0
+state: find_wall pose: x=-1.464 y=0.000 phi=0.000 left=65 front=67 red=0
+state: find_wall pose: x=-1.444 y=0.000 phi=0.000 left=62 front=70 red=0
+state: find_wall pose: x=-1.425 y=0.000 phi=0.000 left=64 front=70 red=0
+state: find_wall pose: x=-1.406 y=0.000 phi=0.000 left=67 front=72 red=0
+state: find_wall pose: x=-1.387 y=0.000 phi=0.000 left=66 front=66 red=0
+state: find_wall pose: x=-1.368 y=0.000 phi=0.000 left=63 front=67 red=0
+state: find_wall pose: x=-1.348 y=0.000 phi=0.000 left=69 front=71 red=0
+state: find_wall pose: x=-1.329 y=0.000 phi=0.000 left=63 front=66 red=0
+state: find_wall pose: x=-1.310 y=0.000 phi=0.000 left=67 front=68 red=0
+state: find_wall pose: x=-1.291 y=0.000 phi=0.000 left=60 front=67 red=0
+state: find_wall pose: x=-1.272 y=0.000 phi=0.000 left=74 front=68 red=0
+state: find_wall pose: x=-1.253 y=0.000 phi=0.000 left=67 front=70 red=0
+state: find_wall pose: x=-1.233 y=0.000 phi=0.000 left=65 front=67 red=0
+state: find_wall pose: x=-1.214 y=0.000 phi=0.000 left=67 front=70 red=0
+state: find_wall pose: x=-1.195 y=0.000 phi=0.000 left=65 front=67 red=0
+state: find_wall pose: x=-1.176 y=0.000 phi=0.000 left=67 front=70 red=0
+state: find_wall pose: x=-1.157 y=0.000 phi=0.000 left=68 front=65 red=0
+state: find_wall pose: x=-1.137 y=0.000 phi=0.000 left=65 front=70 red=0
+state: find_wall pose: x=-1.118 y=0.000 phi=0.000 left=70 front=69 red=0
+state: find_wall pose: x=-1.099 y=0.000 phi=0.000 left=66 front=69 red=0
+state: find_wall pose: x=-1.080 y=0.000 phi=0.000 left=63 front=68 red=0
+state: find_wall pose: x=-1.061 y=0.000 phi=0.000 left=65 front=68 red=0
+state: find_wall pose: x=-1.041 y=0.000 phi=0.000 left=65 front=66 red=0
+state: find_wall pose: x=-1.022 y=0.000 phi=0.000 left=62 front=69 red=0
+state: find_wall pose: x=-1.003 y=0.000 phi=0.000 left=69 front=68 red=0
+state: find_wall pose: x=-0.984 y=0.000 phi=0.000 left=67 front=67 red=0
+state: find_wall pose: x=-0.965 y=0.000 phi=0.000 left=65 front=72 red=0
+state: find_wall pose: x=-0.946 y=0.000 phi=0.000 left=71 front=71 red=0
+state: find_wall pose: x=-0.926 y=0.000 phi=0.000 left=69 front=66 red=0
+state: find_wall pose: x=-0.907 y=0.000 phi=0.000 left=64 front=67 red=0
+state: find_wall pose: x=-0.888 y=0.000 phi=0.000 left=64 front=67 red=0
+state: find_wall pose: x=-0.869 y=0.000 phi=0.000 left=67 front=69 red=0
+state: find_wall pose: x=-0.850 y=0.000 phi=0.000 left=71 front=72 red=0
+state: find_wall pose: x=-0.830 y=0.000 phi=0.000 left=68 front=68 red=0
+state: find_wall pose: x=-0.811 y=0.000 phi=0.000 left=68 front=70 red=0
+state change: find_wall -> turn_-90
+state: turn_-90 pose: x=-0.794 y=0.000 phi=-0.026 left=71 front=151 red=0
+state: turn_-90 pose: x=-0.794 y=0.000 phi=-0.289 left=64 front=155 red=0
+state: turn_-90 pose: x=-0.794 y=-0.000 phi=-0.551 left=65 front=143 red=0
+state: turn_-90 pose: x=-0.794 y=-0.000 phi=-0.813 left=67 front=113 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.787 y=-0.009 phi=-0.900 left=127 front=116 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.782 y=-0.015 phi=-1.063 left=229 front=95 red=0
+state: turn_-90 pose: x=-0.782 y=-0.015 phi=-1.325 left=308 front=69 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.782 y=-0.017 phi=-1.589 left=294 front=65 red=0
+state: follow_wall pose: x=-0.784 y=-0.036 phi=-1.758 left=171 front=68 red=0
+state: follow_wall pose: x=-0.788 y=-0.055 phi=-1.781 left=116 front=76 red=0
+state: follow_wall pose: x=-0.792 y=-0.074 phi=-1.748 left=92 front=69 red=0
+state: follow_wall pose: x=-0.795 y=-0.093 phi=-1.676 left=70 front=73 red=0
+state: follow_wall pose: x=-0.796 y=-0.112 phi=-1.582 left=69 front=71 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.795 y=-0.130 phi=-1.511 left=65 front=69 red=0
+state: curve_+90 pose: x=-0.794 y=-0.146 phi=-1.511 left=67 front=65 red=0
+state: curve_+90 pose: x=-0.793 y=-0.162 phi=-1.511 left=64 front=68 red=0
+state: curve_+90 pose: x=-0.793 y=-0.178 phi=-1.511 left=67 front=68 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.790 y=-0.194 phi=-1.301 left=70 front=132 red=0
+state: turn_-90 pose: x=-0.790 y=-0.194 phi=-1.565 left=67 front=138 red=0
+state: turn_-90 pose: x=-0.790 y=-0.194 phi=-1.828 left=62 front=129 red=0
+state: turn_-90 pose: x=-0.790 y=-0.194 phi=-2.089 left=70 front=117 red=0
+state: turn_-90 pose: x=-0.790 y=-0.194 phi=-2.351 left=82 front=67 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.802 y=-0.204 phi=-2.374 left=122 front=111 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.810 y=-0.212 phi=-2.493 left=235 front=109 red=0
+state: turn_-90 pose: x=-0.810 y=-0.212 phi=-2.754 left=317 front=69 red=0
+state: turn_-90 pose: x=-0.810 y=-0.212 phi=-3.017 left=318 front=67 red=0
+state change: turn_-90 -> follow_wall
+state change: follow_wall -> scan
+state: scan pose: x=-0.818 y=-0.213 phi=-3.014 left=269 front=70 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-2.752 left=270 front=72 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-2.489 left=208 front=94 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-2.228 left=119 front=164 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-1.966 left=69 front=254 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-1.705 left=64 front=297 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-1.443 left=65 front=248 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-1.181 left=69 front=302 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-0.919 left=67 front=266 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-0.658 left=71 front=165 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-0.396 left=63 front=92 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=-0.134 left=65 front=64 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=0.127 left=63 front=67 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=0.390 left=68 front=67 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=0.651 left=64 front=69 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=0.913 left=66 front=72 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=1.174 left=63 front=68 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=1.436 left=66 front=66 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=1.698 left=75 front=69 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=1.960 left=67 front=66 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=2.222 left=114 front=66 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=2.483 left=204 front=71 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=2.744 left=269 front=73 red=0
+state: scan pose: x=-0.818 y=-0.213 phi=3.005 left=267 front=68 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.825 y=-0.213 phi=3.077 left=315 front=69 red=0
+state: follow_wall pose: x=-0.844 y=-0.209 phi=2.814 left=369 front=71 red=0
+state: follow_wall pose: x=-0.861 y=-0.201 phi=2.575 left=223 front=67 red=0
+state: follow_wall pose: x=-0.877 y=-0.190 phi=2.508 left=131 front=69 red=0
+state: follow_wall pose: x=-0.893 y=-0.179 phi=2.530 left=107 front=70 red=0
+state: follow_wall pose: x=-0.908 y=-0.168 phi=2.590 left=75 front=64 red=0
+state: follow_wall pose: x=-0.925 y=-0.159 phi=2.684 left=69 front=73 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.942 y=-0.151 phi=2.763 left=72 front=67 red=0
+state: curve_+90 pose: x=-0.957 y=-0.145 phi=2.762 left=67 front=67 red=0
+state: curve_+90 pose: x=-0.972 y=-0.139 phi=2.762 left=69 front=72 red=0
+state: curve_+90 pose: x=-0.987 y=-0.133 phi=2.762 left=69 front=67 red=0
+state: curve_+90 pose: x=-1.002 y=-0.128 phi=2.946 left=65 front=73 red=0
+state: curve_+90 pose: x=-1.018 y=-0.127 phi=-3.075 left=64 front=67 red=0
+state: curve_+90 pose: x=-1.033 y=-0.130 phi=-2.814 left=67 front=69 red=0
+state: curve_+90 pose: x=-1.048 y=-0.137 phi=-2.553 left=70 front=70 red=0
+state: curve_+90 pose: x=-1.060 y=-0.147 phi=-2.291 left=67 front=66 red=0
+state: curve_+90 pose: x=-1.069 y=-0.160 phi=-2.028 left=70 front=69 red=0
+state: curve_+90 pose: x=-1.074 y=-0.175 phi=-1.767 left=66 front=70 red=0
+state: curve_+90 pose: x=-1.076 y=-0.191 phi=-1.506 left=68 front=69 red=0
+state: curve_+90 pose: x=-1.073 y=-0.207 phi=-1.244 left=67 front=71 red=0
+state: curve_+90 pose: x=-1.066 y=-0.221 phi=-0.983 left=63 front=63 red=0
+state: curve_+90 pose: x=-1.056 y=-0.233 phi=-0.721 left=69 front=67 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-1.047 y=-0.240 phi=-0.617 left=66 front=73 red=0
+state: turn_-90 pose: x=-1.047 y=-0.240 phi=-0.880 left=69 front=69 red=0
+state: turn_-90 pose: x=-1.047 y=-0.240 phi=-1.142 left=67 front=70 red=0
+state: turn_-90 pose: x=-1.047 y=-0.240 phi=-1.404 left=64 front=65 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-1.046 y=-0.248 phi=-1.560 left=145 front=66 red=0
+state: follow_wall pose: x=-1.046 y=-0.267 phi=-1.498 left=62 front=69 red=0
+state: follow_wall pose: x=-1.044 y=-0.286 phi=-1.398 left=71 front=75 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-1.040 y=-0.303 phi=-1.369 left=68 front=70 red=0
+state: curve_+90 pose: x=-1.037 y=-0.318 phi=-1.369 left=70 front=70 red=0
+state: curve_+90 pose: x=-1.034 y=-0.334 phi=-1.369 left=70 front=67 red=0
+state: curve_+90 pose: x=-1.031 y=-0.350 phi=-1.317 left=64 front=71 red=0
+state: curve_+90 pose: x=-1.025 y=-0.364 phi=-1.054 left=68 front=69 red=0
+state: curve_+90 pose: x=-1.015 y=-0.377 phi=-0.792 left=58 front=69 red=0
+state: curve_+90 pose: x=-1.003 y=-0.387 phi=-0.530 left=65 front=68 red=0
+state: curve_+90 pose: x=-0.988 y=-0.394 phi=-0.269 left=66 front=69 red=0
+state: curve_+90 pose: x=-0.973 y=-0.396 phi=-0.008 left=73 front=69 red=0
+state: curve_+90 pose: x=-0.957 y=-0.394 phi=0.254 left=65 front=70 red=0
+state: curve_+90 pose: x=-0.942 y=-0.388 phi=0.516 left=65 front=71 red=0
+state: curve_+90 pose: x=-0.929 y=-0.379 phi=0.778 left=69 front=67 red=0
+state: curve_+90 pose: x=-0.919 y=-0.367 phi=1.040 left=60 front=109 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.916 y=-0.361 phi=0.984 left=66 front=133 red=0
+state: turn_-90 pose: x=-0.916 y=-0.361 phi=0.721 left=67 front=152 red=0
+state: turn_-90 pose: x=-0.916 y=-0.361 phi=0.458 left=65 front=133 red=0
+state: turn_-90 pose: x=-0.916 y=-0.361 phi=0.197 left=63 front=112 red=0
+state change: turn_-90 -> follow_wall
+state change: follow_wall -> scan
+state: scan pose: x=-0.914 y=-0.361 phi=-0.034 left=100 front=71 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=0.229 left=64 front=117 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=0.491 left=61 front=145 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=0.752 left=69 front=147 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=1.013 left=69 front=143 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=1.276 left=69 front=149 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=1.538 left=74 front=128 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=1.800 left=67 front=69 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=2.061 left=70 front=68 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=2.322 left=66 front=67 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=2.584 left=73 front=70 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=2.847 left=61 front=67 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=3.109 left=66 front=71 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-2.913 left=65 front=70 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-2.651 left=64 front=70 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-2.390 left=65 front=68 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-2.126 left=71 front=67 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-1.864 left=64 front=72 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-1.602 left=84 front=71 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-1.341 left=136 front=65 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-1.080 left=147 front=69 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-0.818 left=135 front=68 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-0.555 left=107 front=71 red=0
+state: scan pose: x=-0.914 y=-0.361 phi=-0.294 left=66 front=112 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.914 y=-0.361 phi=-0.032 left=67 front=146 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.912 y=-0.361 phi=-0.258 left=70 front=128 red=0
+state: turn_-90 pose: x=-0.912 y=-0.361 phi=-0.520 left=111 front=81 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.906 y=-0.366 phi=-0.674 left=136 front=70 red=0
+state: follow_wall pose: x=-0.892 y=-0.378 phi=-0.758 left=268 front=71 red=0
+state: follow_wall pose: x=-0.879 y=-0.393 phi=-1.016 left=453 front=70 red=0
+state: follow_wall pose: x=-0.871 y=-0.410 phi=-1.277 left=326 front=66 red=0
+state: follow_wall pose: x=-0.867 y=-0.429 phi=-1.435 left=153 front=69 red=0
+state: follow_wall pose: x=-0.865 y=-0.448 phi=-1.437 left=111 front=70 red=0
+state: follow_wall pose: x=-0.862 y=-0.467 phi=-1.389 left=83 front=66 red=0
+state: follow_wall pose: x=-0.858 y=-0.486 phi=-1.298 left=64 front=69 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.852 y=-0.504 phi=-1.199 left=67 front=68 red=0
+state: curve_+90 pose: x=-0.846 y=-0.519 phi=-1.200 left=66 front=66 red=0
+state: curve_+90 pose: x=-0.840 y=-0.534 phi=-1.200 left=64 front=77 red=0
+state: curve_+90 pose: x=-0.834 y=-0.549 phi=-1.200 left=65 front=66 red=0
+state: curve_+90 pose: x=-0.828 y=-0.563 phi=-1.069 left=61 front=67 red=0
+state: curve_+90 pose: x=-0.819 y=-0.576 phi=-0.806 left=70 front=70 red=0
+state: curve_+90 pose: x=-0.807 y=-0.586 phi=-0.545 left=71 front=68 red=0
+state: curve_+90 pose: x=-0.792 y=-0.593 phi=-0.283 left=70 front=64 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.781 y=-0.595 phi=-0.180 left=69 front=118 red=0
+state: turn_-90 pose: x=-0.781 y=-0.595 phi=-0.443 left=65 front=79 red=0
+state: turn_-90 pose: x=-0.781 y=-0.595 phi=-0.705 left=109 front=66 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.770 y=-0.606 phi=-0.752 left=133 front=71 red=0
+state: follow_wall pose: x=-0.756 y=-0.619 phi=-0.825 left=219 front=66 red=0
+state: follow_wall pose: x=-0.745 y=-0.634 phi=-1.047 left=332 front=65 red=0
+state: follow_wall pose: x=-0.737 y=-0.652 phi=-1.283 left=221 front=68 red=0
+state: follow_wall pose: x=-0.732 y=-0.670 phi=-1.366 left=137 front=69 red=0
+state: follow_wall pose: x=-0.729 y=-0.689 phi=-1.357 left=111 front=66 red=0
+state: follow_wall pose: x=-0.724 y=-0.708 phi=-1.313 left=89 front=73 red=0
+state: follow_wall pose: x=-0.719 y=-0.726 phi=-1.235 left=76 front=65 red=0
+state: follow_wall pose: x=-0.712 y=-0.744 phi=-1.139 left=73 front=75 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.704 y=-0.760 phi=-1.101 left=70 front=68 red=0
+state: curve_+90 pose: x=-0.697 y=-0.774 phi=-1.102 left=59 front=69 red=0
+state: curve_+90 pose: x=-0.689 y=-0.788 phi=-1.102 left=67 front=70 red=0
+state: curve_+90 pose: x=-0.682 y=-0.802 phi=-1.076 left=66 front=70 red=0
+state: curve_+90 pose: x=-0.673 y=-0.815 phi=-0.812 left=71 front=68 red=0
+state: curve_+90 pose: x=-0.661 y=-0.826 phi=-0.551 left=64 front=70 red=0
+state: curve_+90 pose: x=-0.646 y=-0.832 phi=-0.289 left=71 front=107 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.642 y=-0.834 phi=-0.396 left=69 front=113 red=0
+state: turn_-90 pose: x=-0.642 y=-0.834 phi=-0.658 left=116 front=72 red=0
+state change: turn_-90 -> follow_wall
+state change: follow_wall -> scan
+state: scan pose: x=-0.640 y=-0.835 phi=-0.843 left=148 front=69 red=0
+state: scan pose: x=-0.641 y=-0.835 phi=-0.580 left=108 front=68 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-0.318 left=70 front=113 red=0
+state: scan pose: x=-0.641 y=-0.835 phi=-0.057 left=66 front=150 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=0.205 left=72 front=154 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=0.466 left=66 front=149 red=0
+state: scan pose: x=-0.641 y=-0.835 phi=0.729 left=63 front=153 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=0.991 left=74 front=135 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=1.252 left=66 front=89 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=1.513 left=66 front=70 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=1.775 left=68 front=67 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=2.037 left=72 front=66 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=2.299 left=69 front=67 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=2.561 left=67 front=72 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=2.822 left=61 front=67 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=3.083 left=64 front=69 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-2.939 left=69 front=72 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-2.676 left=68 front=72 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-2.414 left=70 front=70 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-2.152 left=90 front=70 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-1.891 left=123 front=73 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-1.630 left=152 front=68 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-1.368 left=143 front=70 red=0
+state: scan pose: x=-0.640 y=-0.835 phi=-1.106 left=113 front=67 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.641 y=-0.835 phi=-0.844 left=67 front=114 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.638 y=-0.838 phi=-1.031 left=113 front=101 red=0
+state: turn_-90 pose: x=-0.638 y=-0.838 phi=-1.293 left=153 front=64 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.637 y=-0.844 phi=-1.503 left=187 front=73 red=0
+state: follow_wall pose: x=-0.637 y=-0.863 phi=-1.603 left=197 front=66 red=0
+state: follow_wall pose: x=-0.638 y=-0.882 phi=-1.692 left=176 front=88 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.640 y=-0.891 phi=-1.851 left=137 front=130 red=0
+state: turn_-90 pose: x=-0.640 y=-0.891 phi=-2.113 left=109 front=118 red=0
+state: turn_-90 pose: x=-0.640 y=-0.891 phi=-2.374 left=66 front=94 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.643 y=-0.893 phi=-2.576 left=112 front=69 red=0
+state: follow_wall pose: x=-0.659 y=-0.904 phi=-2.571 left=155 front=97 red=0
+state: follow_wall pose: x=-0.676 y=-0.913 phi=-2.730 left=378 front=81 red=0
+state: follow_wall pose: x=-0.694 y=-0.919 phi=-2.993 left=1220 front=71 red=0
+state: follow_wall pose: x=-0.713 y=-0.920 phi=3.029 left=486 front=67 red=0
+state: follow_wall pose: x=-0.732 y=-0.915 phi=2.811 left=173 front=65 red=0
+state: follow_wall pose: x=-0.750 y=-0.909 phi=2.805 left=116 front=66 red=0
+state: follow_wall pose: x=-0.768 y=-0.903 phi=2.865 left=73 front=68 red=0
+state: follow_wall pose: x=-0.787 y=-0.898 phi=2.961 left=60 front=70 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.804 y=-0.896 phi=3.020 left=66 front=71 red=0
+state: curve_+90 pose: x=-0.820 y=-0.894 phi=3.020 left=66 front=68 red=0
+state: curve_+90 pose: x=-0.836 y=-0.892 phi=3.020 left=68 front=65 red=0
+state: curve_+90 pose: x=-0.852 y=-0.890 phi=3.020 left=65 front=66 red=0
+state: curve_+90 pose: x=-0.868 y=-0.890 phi=-3.027 left=65 front=70 red=0
+state: curve_+90 pose: x=-0.884 y=-0.893 phi=-2.765 left=65 front=69 red=0
+state: curve_+90 pose: x=-0.898 y=-0.901 phi=-2.504 left=69 front=71 red=0
+state: curve_+90 pose: x=-0.909 y=-0.912 phi=-2.243 left=71 front=71 red=0
+state: curve_+90 pose: x=-0.918 y=-0.925 phi=-1.981 left=67 front=122 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.918 y=-0.927 phi=-2.193 left=65 front=113 red=0
+state: turn_-90 pose: x=-0.918 y=-0.927 phi=-2.454 left=68 front=62 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.925 y=-0.931 phi=-2.596 left=120 front=69 red=0
+state: follow_wall pose: x=-0.941 y=-0.941 phi=-2.604 left=182 front=87 red=0
+state: follow_wall pose: x=-0.958 y=-0.949 phi=-2.792 left=421 front=69 red=0
+state: follow_wall pose: x=-0.977 y=-0.954 phi=-3.054 left=829 front=69 red=0
+state: follow_wall pose: x=-0.996 y=-0.953 phi=2.967 left=330 front=70 red=0
+state: follow_wall pose: x=-1.014 y=-0.948 phi=2.821 left=149 front=68 red=0
+state: follow_wall pose: x=-1.033 y=-0.942 phi=2.835 left=109 front=67 red=0
+state: follow_wall pose: x=-1.051 y=-0.937 phi=2.905 left=61 front=66 red=0
+state: follow_wall pose: x=-1.070 y=-0.933 phi=3.004 left=72 front=75 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-1.087 y=-0.931 phi=3.052 left=66 front=65 red=0
+state: curve_+90 pose: x=-1.103 y=-0.930 phi=3.052 left=70 front=71 red=0
+state: curve_+90 pose: x=-1.119 y=-0.928 phi=3.052 left=72 front=66 red=0
+state: curve_+90 pose: x=-1.135 y=-0.927 phi=3.052 left=67 front=72 red=0
+state: curve_+90 pose: x=-1.151 y=-0.927 phi=-2.969 left=65 front=70 red=0
+state: curve_+90 pose: x=-1.166 y=-0.932 phi=-2.707 left=66 front=71 red=0
+state: curve_+90 pose: x=-1.180 y=-0.940 phi=-2.446 left=67 front=64 red=0
+state: curve_+90 pose: x=-1.191 y=-0.952 phi=-2.184 left=67 front=65 red=0
+state: curve_+90 pose: x=-1.198 y=-0.966 phi=-1.922 left=65 front=69 red=0
+state: curve_+90 pose: x=-1.202 y=-0.982 phi=-1.659 left=60 front=70 red=0
+state: curve_+90 pose: x=-1.202 y=-0.997 phi=-1.398 left=70 front=71 red=0
+state: curve_+90 pose: x=-1.197 y=-1.013 phi=-1.136 left=71 front=69 red=0
+state: curve_+90 pose: x=-1.189 y=-1.026 phi=-0.875 left=65 front=67 red=0
+state: curve_+90 pose: x=-1.177 y=-1.037 phi=-0.614 left=69 front=69 red=0
+state: curve_+90 pose: x=-1.163 y=-1.045 phi=-0.352 left=71 front=67 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-1.159 y=-1.046 phi=-0.458 left=70 front=70 red=0
+state: turn_-90 pose: x=-1.159 y=-1.046 phi=-0.721 left=71 front=75 red=0
+state: turn_-90 pose: x=-1.159 y=-1.046 phi=-0.982 left=71 front=67 red=0
+state: turn_-90 pose: x=-1.159 y=-1.046 phi=-1.243 left=66 front=65 red=0
+state change: turn_-90 -> follow_wall
+state change: follow_wall -> scan
+state: scan pose: x=-1.158 y=-1.048 phi=-1.109 left=69 front=66 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-0.847 left=67 front=64 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-0.586 left=71 front=65 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-0.325 left=71 front=74 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-0.064 left=65 front=67 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=0.200 left=63 front=76 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=0.462 left=74 front=69 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=0.724 left=66 front=74 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=0.985 left=70 front=69 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=1.246 left=71 front=68 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=1.508 left=68 front=69 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=1.770 left=67 front=73 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=2.032 left=63 front=67 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=2.294 left=68 front=70 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=2.555 left=67 front=71 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=2.816 left=66 front=67 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=3.078 left=71 front=69 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-2.943 left=67 front=67 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-2.681 left=69 front=68 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-2.420 left=72 front=70 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-2.159 left=66 front=68 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-1.896 left=123 front=64 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-1.634 left=63 front=68 red=0
+state: scan pose: x=-1.158 y=-1.048 phi=-1.372 left=68 front=63 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-1.154 y=-1.059 phi=-1.206 left=63 front=68 red=0
+state: follow_wall pose: x=-1.147 y=-1.077 phi=-1.109 left=68 front=72 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-1.139 y=-1.092 phi=-1.070 left=568 front=67 red=0
+state: curve_+90 pose: x=-1.131 y=-1.106 phi=-1.070 left=323 front=67 red=0
+state: curve_+90 pose: x=-1.123 y=-1.120 phi=-1.070 left=184 front=67 red=0
+state: curve_+90 pose: x=-1.116 y=-1.134 phi=-1.044 left=130 front=67 red=0
+state change: curve_+90 -> follow_wall
+state: follow_wall pose: x=-1.106 y=-1.147 phi=-0.808 left=133 front=70 red=0
+state: follow_wall pose: x=-1.092 y=-1.161 phi=-0.794 left=117 front=65 red=0
+state: follow_wall pose: x=-1.079 y=-1.174 phi=-0.766 left=103 front=71 red=0
+state: follow_wall pose: x=-1.065 y=-1.187 phi=-0.730 left=108 front=70 red=0
+state: follow_wall pose: x=-1.050 y=-1.200 phi=-0.685 left=102 front=70 red=0
+state: follow_wall pose: x=-1.035 y=-1.212 phi=-0.639 left=96 front=67 red=0
+state: follow_wall pose: x=-1.020 y=-1.223 phi=-0.591 left=101 front=75 red=0
+state: follow_wall pose: x=-1.003 y=-1.233 phi=-0.554 left=108 front=68 red=0
+state: follow_wall pose: x=-0.987 y=-1.243 phi=-0.525 left=116 front=69 red=0
+state: follow_wall pose: x=-0.970 y=-1.253 phi=-0.506 left=125 front=67 red=0
+state: follow_wall pose: x=-0.953 y=-1.262 phi=-0.516 left=140 front=72 red=0
+state: follow_wall pose: x=-0.937 y=-1.272 phi=-0.550 left=165 front=70 red=0
+state: follow_wall pose: x=-0.921 y=-1.282 phi=-0.624 left=185 front=68 red=0
+state: follow_wall pose: x=-0.906 y=-1.294 phi=-0.716 left=182 front=69 red=0
+state: follow_wall pose: x=-0.892 y=-1.307 phi=-0.785 left=153 front=68 red=0
+state: follow_wall pose: x=-0.878 y=-1.321 phi=-0.807 left=135 front=69 red=0
+state: follow_wall pose: x=-0.865 y=-1.335 phi=-0.799 left=123 front=70 red=0
+state: follow_wall pose: x=-0.852 y=-1.348 phi=-0.777 left=106 front=67 red=0
+state: follow_wall pose: x=-0.838 y=-1.361 phi=-0.745 left=106 front=60 red=0
+state: follow_wall pose: x=-0.823 y=-1.374 phi=-0.705 left=98 front=62 red=0
+state: follow_wall pose: x=-0.809 y=-1.386 phi=-0.661 left=102 front=74 red=0
+state: follow_wall pose: x=-0.793 y=-1.398 phi=-0.614 left=104 front=109 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.788 y=-1.401 phi=-0.786 left=93 front=136 red=0
+state: turn_-90 pose: x=-0.788 y=-1.401 phi=-1.048 left=71 front=131 red=0
+state: turn_-90 pose: x=-0.788 y=-1.401 phi=-1.310 left=69 front=112 red=0
+state: turn_-90 pose: x=-0.788 y=-1.401 phi=-1.571 left=81 front=70 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.789 y=-1.415 phi=-1.628 left=131 front=72 red=0
+state: follow_wall pose: x=-0.791 y=-1.434 phi=-1.681 left=244 front=124 red=0
+state: follow_wall pose: x=-0.795 y=-1.452 phi=-1.933 left=1102 front=68 red=0
+state: follow_wall pose: x=-0.804 y=-1.469 phi=-2.194 left=1280 front=72 red=0
+state: follow_wall pose: x=-0.816 y=-1.483 phi=-2.461 left=316 front=68 red=0
+state: follow_wall pose: x=-0.832 y=-1.494 phi=-2.585 left=131 front=68 red=0
+state change: follow_wall -> scan
+state: scan pose: x=-0.845 y=-1.502 phi=-2.514 left=100 front=119 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-2.252 left=123 front=109 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-1.991 left=136 front=112 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-1.728 left=112 front=118 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-1.466 left=62 front=107 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-1.205 left=64 front=124 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-0.943 left=64 front=141 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-0.682 left=65 front=123 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-0.421 left=64 front=145 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-0.159 left=71 front=131 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=0.103 left=68 front=99 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=0.365 left=70 front=74 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=0.626 left=70 front=72 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=0.887 left=67 front=70 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=1.150 left=68 front=66 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=1.412 left=66 front=68 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=1.674 left=64 front=69 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=1.935 left=105 front=69 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=2.196 left=119 front=67 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=2.459 left=111 front=66 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=2.721 left=67 front=74 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=2.983 left=67 front=103 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-3.039 left=112 front=116 red=0
+state: scan pose: x=-0.845 y=-1.502 phi=-2.778 left=123 front=125 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.847 y=-1.504 phi=-2.545 left=126 front=120 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.850 y=-1.506 phi=-2.756 left=125 front=145 red=0
+state: turn_-90 pose: x=-0.850 y=-1.506 phi=-3.019 left=114 front=159 red=0
+state: turn_-90 pose: x=-0.850 y=-1.506 phi=3.003 left=64 front=120 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.850 y=-1.506 phi=2.740 left=107 front=69 red=0
+state: follow_wall pose: x=-0.868 y=-1.498 phi=2.758 left=156 front=129 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.870 y=-1.498 phi=2.518 left=264 front=69 red=0
+state: turn_-90 pose: x=-0.870 y=-1.498 phi=2.256 left=331 front=68 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.873 y=-1.491 phi=1.990 left=260 front=76 red=0
+state: follow_wall pose: x=-0.880 y=-1.473 phi=1.875 left=154 front=70 red=0
+state: follow_wall pose: x=-0.886 y=-1.455 phi=1.885 left=110 front=70 red=0
+state: follow_wall pose: x=-0.892 y=-1.436 phi=1.927 left=85 front=67 red=0
+state: follow_wall pose: x=-0.899 y=-1.419 phi=2.010 left=64 front=71 red=0
+state: follow_wall pose: x=-0.908 y=-1.402 phi=2.112 left=69 front=68 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.917 y=-1.387 phi=2.144 left=69 front=72 red=0
+state: curve_+90 pose: x=-0.926 y=-1.374 phi=2.143 left=63 front=69 red=0
+state: curve_+90 pose: x=-0.934 y=-1.361 phi=2.143 left=61 front=70 red=0
+state: curve_+90 pose: x=-0.943 y=-1.347 phi=2.196 left=67 front=68 red=0
+state: curve_+90 pose: x=-0.954 y=-1.335 phi=2.459 left=65 front=70 red=0
+state: curve_+90 pose: x=-0.967 y=-1.327 phi=2.721 left=69 front=73 red=0
+state: curve_+90 pose: x=-0.983 y=-1.322 phi=2.982 left=70 front=104 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.989 y=-1.321 phi=2.927 left=64 front=114 red=0
+state: turn_-90 pose: x=-0.989 y=-1.321 phi=2.665 left=108 front=69 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.990 y=-1.320 phi=2.429 left=130 front=61 red=0
+state: follow_wall pose: x=-1.005 y=-1.307 phi=2.400 left=175 front=67 red=0
+state: follow_wall pose: x=-1.018 y=-1.294 phi=2.294 left=222 front=67 red=0
+state: follow_wall pose: x=-1.030 y=-1.279 phi=2.142 left=211 front=65 red=0
+state: follow_wall pose: x=-1.040 y=-1.262 phi=2.031 left=179 front=72 red=0
+state: follow_wall pose: x=-1.048 y=-1.245 phi=1.995 left=133 front=66 red=0
+state: follow_wall pose: x=-1.056 y=-1.227 phi=2.005 left=110 front=70 red=0
+state: follow_wall pose: x=-1.064 y=-1.210 phi=2.039 left=103 front=69 red=0
+state: follow_wall pose: x=-1.073 y=-1.193 phi=2.092 left=90 front=68 red=0
+state: follow_wall pose: x=-1.083 y=-1.177 phi=2.166 left=72 front=69 red=0
+state: follow_wall pose: x=-1.094 y=-1.161 phi=2.250 left=84 front=68 red=0
+state: follow_wall pose: x=-1.107 y=-1.147 phi=2.326 left=93 front=71 red=0
+state: follow_wall pose: x=-1.121 y=-1.133 phi=2.392 left=95 front=71 red=0
+state: follow_wall pose: x=-1.135 y=-1.120 phi=2.433 left=111 front=71 red=0
+state: follow_wall pose: x=-1.150 y=-1.108 phi=2.454 left=130 front=71 red=0
+state: follow_wall pose: x=-1.164 y=-1.096 phi=2.436 left=159 front=66 red=0
+state change: follow_wall -> scan
+state: scan pose: x=-1.169 y=-1.092 phi=2.605 left=152 front=70 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=2.868 left=89 front=134 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=3.130 left=72 front=177 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-2.892 left=62 front=201 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-2.631 left=68 front=168 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-2.369 left=66 front=201 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-2.107 left=71 front=172 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-1.845 left=68 front=119 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-1.584 left=66 front=70 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-1.322 left=65 front=70 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-1.060 left=69 front=72 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-0.798 left=67 front=71 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-0.536 left=69 front=69 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-0.274 left=65 front=65 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=-0.013 left=62 front=67 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=0.248 left=65 front=71 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=0.511 left=69 front=71 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=0.773 left=67 front=68 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=1.035 left=87 front=71 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=1.296 left=137 front=68 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=1.557 left=183 front=75 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=1.819 left=183 front=67 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=2.081 left=133 front=70 red=0
+state: scan pose: x=-1.169 y=-1.092 phi=2.343 left=93 front=120 red=0
+state change: scan -> follow_wall
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-1.170 y=-1.091 phi=2.275 left=111 front=115 red=0
+state: turn_-90 pose: x=-1.170 y=-1.091 phi=2.013 left=175 front=64 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-1.171 y=-1.089 phi=1.767 left=204 front=69 red=0
+state: follow_wall pose: x=-1.173 y=-1.070 phi=1.639 left=211 front=68 red=0
+state: follow_wall pose: x=-1.173 y=-1.051 phi=1.535 left=174 front=68 red=0
+state: follow_wall pose: x=-1.172 y=-1.032 phi=1.501 left=130 front=66 red=0
+state: follow_wall pose: x=-1.171 y=-1.013 phi=1.505 left=112 front=66 red=0
+state: follow_wall pose: x=-1.170 y=-0.993 phi=1.534 left=102 front=72 red=0
+state: follow_wall pose: x=-1.170 y=-0.974 phi=1.578 left=97 front=122 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-1.170 y=-0.972 phi=1.347 left=70 front=150 red=0
+state: turn_-90 pose: x=-1.170 y=-0.972 phi=1.084 left=63 front=118 red=0
+state: turn_-90 pose: x=-1.170 y=-0.972 phi=0.823 left=84 front=84 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-1.161 y=-0.965 phi=0.738 left=120 front=81 red=0
+state: follow_wall pose: x=-1.147 y=-0.952 phi=0.720 left=189 front=121 red=0
+state: follow_wall pose: x=-1.132 y=-0.940 phi=0.518 left=451 front=99 red=0
+state: follow_wall pose: x=-1.114 y=-0.933 phi=0.255 left=1087 front=71 red=0
+state: follow_wall pose: x=-1.095 y=-0.930 phi=-0.006 left=485 front=71 red=0
+state: follow_wall pose: x=-1.076 y=-0.932 phi=-0.237 left=178 front=68 red=0
+state: follow_wall pose: x=-1.057 y=-0.937 phi=-0.248 left=123 front=69 red=0
+state: follow_wall pose: x=-1.039 y=-0.942 phi=-0.206 left=83 front=69 red=0
+state: follow_wall pose: x=-1.020 y=-0.945 phi=-0.113 left=67 front=70 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-1.001 y=-0.946 phi=-0.013 left=66 front=67 red=0
+state: curve_+90 pose: x=-0.985 y=-0.946 phi=-0.014 left=62 front=69 red=0
+state: curve_+90 pose: x=-0.969 y=-0.947 phi=-0.014 left=69 front=66 red=0
+state: curve_+90 pose: x=-0.953 y=-0.947 phi=-0.014 left=68 front=68 red=0
+state: curve_+90 pose: x=-0.937 y=-0.947 phi=0.117 left=63 front=73 red=0
+state: curve_+90 pose: x=-0.921 y=-0.943 phi=0.380 left=68 front=66 red=0
+state: curve_+90 pose: x=-0.907 y=-0.935 phi=0.640 left=66 front=70 red=0
+state: curve_+90 pose: x=-0.896 y=-0.924 phi=0.902 left=69 front=65 red=0
+state: curve_+90 pose: x=-0.887 y=-0.911 phi=1.163 left=70 front=67 red=0
+state change: curve_+90 -> turn_-90
+state: turn_-90 pose: x=-0.883 y=-0.897 phi=1.373 left=69 front=134 red=0
+state: turn_-90 pose: x=-0.883 y=-0.897 phi=1.110 left=71 front=115 red=0
+state: turn_-90 pose: x=-0.883 y=-0.897 phi=0.848 left=78 front=78 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.876 y=-0.891 phi=0.738 left=107 front=67 red=0
+state: follow_wall pose: x=-0.862 y=-0.878 phi=0.738 left=165 front=116 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=-0.858 y=-0.874 phi=0.531 left=277 front=68 red=0
+state: turn_-90 pose: x=-0.858 y=-0.874 phi=0.269 left=318 front=68 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=-0.854 y=-0.874 phi=0.002 left=271 front=67 red=0
+state change: follow_wall -> scan
+state: scan pose: x=-0.838 y=-0.875 phi=-0.057 left=177 front=67 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=0.206 left=225 front=66 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=0.468 left=213 front=67 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=0.730 left=145 front=100 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=0.992 left=86 front=162 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=1.254 left=69 front=211 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=1.515 left=69 front=216 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=1.776 left=69 front=210 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=2.039 left=65 front=222 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=2.301 left=67 front=185 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=2.563 left=63 front=127 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=2.824 left=72 front=69 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=3.085 left=67 front=73 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-2.936 left=71 front=66 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-2.673 left=72 front=72 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-2.412 left=71 front=71 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-2.150 left=76 front=69 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-1.889 left=68 front=71 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-1.627 left=70 front=69 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-1.364 left=62 front=70 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-1.102 left=71 front=70 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-0.841 left=124 front=65 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-0.580 left=190 front=73 red=0
+state: scan pose: x=-0.838 y=-0.875 phi=-0.318 left=219 front=67 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.835 y=-0.875 phi=-0.133 left=206 front=70 red=0
+state: follow_wall pose: x=-0.816 y=-0.879 phi=-0.293 left=245 front=70 red=0
+state: follow_wall pose: x=-0.798 y=-0.886 phi=-0.448 left=211 front=72 red=0
+state: follow_wall pose: x=-0.781 y=-0.895 phi=-0.522 left=151 front=72 red=0
+state: follow_wall pose: x=-0.764 y=-0.904 phi=-0.529 left=121 front=70 red=0
+state: follow_wall pose: x=-0.748 y=-0.914 phi=-0.505 left=107 front=71 red=0
+state: follow_wall pose: x=-0.731 y=-0.923 phi=-0.465 left=94 front=67 red=0
+state: follow_wall pose: x=-0.713 y=-0.931 phi=-0.405 left=89 front=69 red=0
+state: follow_wall pose: x=-0.696 y=-0.938 phi=-0.326 left=80 front=71 red=0
+state: follow_wall pose: x=-0.677 y=-0.944 phi=-0.245 left=82 front=66 red=0
+state: follow_wall pose: x=-0.658 y=-0.948 phi=-0.166 left=84 front=70 red=0
+state: follow_wall pose: x=-0.639 y=-0.950 phi=-0.092 left=94 front=69 red=0
+state: follow_wall pose: x=-0.620 y=-0.951 phi=-0.041 left=106 front=73 red=0
+state: follow_wall pose: x=-0.601 y=-0.952 phi=-0.007 left=115 front=67 red=0
+state: follow_wall pose: x=-0.582 y=-0.952 phi=0.007 left=129 front=67 red=0
+state: follow_wall pose: x=-0.563 y=-0.952 phi=-0.021 left=158 front=67 red=0
+state: follow_wall pose: x=-0.544 y=-0.953 phi=-0.122 left=227 front=65 red=0
+state: follow_wall pose: x=-0.525 y=-0.957 phi=-0.304 left=259 front=68 red=0
+state: follow_wall pose: x=-0.507 y=-0.964 phi=-0.470 left=209 front=70 red=0
+state: follow_wall pose: x=-0.490 y=-0.973 phi=-0.546 left=137 front=71 red=0
+state: follow_wall pose: x=-0.474 y=-0.983 phi=-0.550 left=116 front=69 red=0
+state: follow_wall pose: x=-0.458 y=-0.993 phi=-0.523 left=110 front=71 red=0
+state: follow_wall pose: x=-0.441 y=-1.003 phi=-0.479 left=84 front=69 red=0
+state: follow_wall pose: x=-0.423 y=-1.011 phi=-0.408 left=80 front=68 red=0
+state: follow_wall pose: x=-0.406 y=-1.018 phi=-0.322 left=70 front=69 red=0
+state: follow_wall pose: x=-0.387 y=-1.023 phi=-0.229 left=71 front=67 red=0
+state change: follow_wall -> curve_+90
+state: curve_+90 pose: x=-0.369 y=-1.027 phi=-0.156 left=78 front=72 red=0
+state: curve_+90 pose: x=-0.353 y=-1.029 phi=-0.157 left=93 front=68 red=0
+state: curve_+90 pose: x=-0.337 y=-1.032 phi=-0.157 left=95 front=70 red=0
+state: curve_+90 pose: x=-0.322 y=-1.034 phi=-0.157 left=103 front=72 red=0
+state: curve_+90 pose: x=-0.306 y=-1.036 phi=0.027 left=104 front=66 red=0
+state change: curve_+90 -> follow_wall
+state: follow_wall pose: x=-0.288 y=-1.034 phi=0.156 left=113 front=68 red=0
+state: follow_wall pose: x=-0.269 y=-1.031 phi=0.165 left=143 front=85 red=0
+state: follow_wall pose: x=-0.250 y=-1.028 phi=0.079 left=268 front=104 red=0
+state: follow_wall pose: x=-0.231 y=-1.028 phi=-0.179 left=497 front=68 red=0
+state: follow_wall pose: x=-0.213 y=-1.034 phi=-0.441 left=422 front=70 red=0
+state: follow_wall pose: x=-0.196 y=-1.044 phi=-0.678 left=201 front=70 red=0
+state: follow_wall pose: x=-0.182 y=-1.057 phi=-0.723 left=131 front=70 red=0
+state: follow_wall pose: x=-0.167 y=-1.069 phi=-0.697 left=102 front=65 red=0
+state change: follow_wall -> scan
+state: scan pose: x=-0.163 y=-1.073 phi=-0.498 left=111 front=65 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-0.237 left=116 front=67 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=0.026 left=107 front=69 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=0.288 left=68 front=70 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=0.549 left=65 front=109 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=0.811 left=69 front=112 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=1.072 left=69 front=124 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=1.334 left=67 front=117 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=1.596 left=67 front=111 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=1.858 left=63 front=97 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=2.120 left=74 front=70 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=2.381 left=65 front=64 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=2.642 left=65 front=70 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=2.905 left=72 front=71 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-3.116 left=68 front=68 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-2.855 left=69 front=72 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-2.593 left=69 front=71 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-2.332 left=70 front=68 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-2.070 left=68 front=69 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-1.808 left=68 front=73 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-1.547 left=70 front=70 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-1.285 left=65 front=65 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-1.023 left=112 front=66 red=0
+state: scan pose: x=-0.163 y=-1.073 phi=-0.762 left=114 front=66 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=-0.154 y=-1.080 phi=-0.641 left=113 front=73 red=0
+state: follow_wall pose: x=-0.138 y=-1.091 phi=-0.624 left=123 front=68 red=0
+state: follow_wall pose: x=-0.123 y=-1.102 phi=-0.632 left=146 front=69 red=0
+state: follow_wall pose: x=-0.107 y=-1.114 phi=-0.663 left=156 front=70 red=0
+state: follow_wall pose: x=-0.093 y=-1.126 phi=-0.729 left=181 front=69 red=0
+state: follow_wall pose: x=-0.079 y=-1.140 phi=-0.823 left=191 front=69 red=0
+state: follow_wall pose: x=-0.066 y=-1.154 phi=-0.908 left=177 front=70 red=0
+state: follow_wall pose: x=-0.055 y=-1.170 phi=-0.950 left=149 front=73 red=0
+state: follow_wall pose: x=-0.044 y=-1.185 phi=-0.964 left=130 front=69 red=0
+state: follow_wall pose: x=-0.033 y=-1.201 phi=-0.950 left=110 front=71 red=0
+state: follow_wall pose: x=-0.021 y=-1.216 phi=-0.920 left=103 front=71 red=0
+state: follow_wall pose: x=-0.010 y=-1.232 phi=-0.883 left=111 front=73 red=0
+state: follow_wall pose: x=0.003 y=-1.246 phi=-0.841 left=101 front=72 red=0
+state: follow_wall pose: x=0.016 y=-1.260 phi=-0.794 left=98 front=69 red=0
+state: follow_wall pose: x=0.030 y=-1.274 phi=-0.745 left=92 front=69 red=0
+state: follow_wall pose: x=0.044 y=-1.286 phi=-0.700 left=103 front=69 red=0
+state: follow_wall pose: x=0.059 y=-1.298 phi=-0.662 left=106 front=68 red=0
+state: follow_wall pose: x=0.074 y=-1.310 phi=-0.630 left=115 front=72 red=0
+state: follow_wall pose: x=0.090 y=-1.321 phi=-0.610 left=119 front=70 red=0
+state: follow_wall pose: x=0.106 y=-1.332 phi=-0.612 left=140 front=65 red=0
+state: follow_wall pose: x=0.121 y=-1.343 phi=-0.644 left=169 front=70 red=0
+state: follow_wall pose: x=0.136 y=-1.355 phi=-0.722 left=202 front=68 red=0
+state: follow_wall pose: x=0.150 y=-1.369 phi=-0.829 left=190 front=67 red=0
+state: follow_wall pose: x=0.162 y=-1.383 phi=-0.918 left=175 front=67 red=0
+state: follow_wall pose: x=0.174 y=-1.399 phi=-0.961 left=143 front=66 red=0
+state: follow_wall pose: x=0.184 y=-1.415 phi=-0.975 left=127 front=67 red=0
+state: follow_wall pose: x=0.195 y=-1.430 phi=-0.954 left=116 front=71 red=0
+state: follow_wall pose: x=0.207 y=-1.446 phi=-0.926 left=110 front=71 red=0
+state: follow_wall pose: x=0.218 y=-1.461 phi=-0.890 left=110 front=64 red=0
+state: follow_wall pose: x=0.231 y=-1.476 phi=-0.847 left=98 front=69 red=0
+state: follow_wall pose: x=0.244 y=-1.490 phi=-0.791 left=92 front=66 red=0
+state: follow_wall pose: x=0.258 y=-1.503 phi=-0.739 left=96 front=67 red=0
+state: follow_wall pose: x=0.272 y=-1.516 phi=-0.690 left=99 front=68 red=0
+state: follow_wall pose: x=0.287 y=-1.528 phi=-0.649 left=106 front=66 red=0
+state: follow_wall pose: x=0.302 y=-1.539 phi=-0.616 left=112 front=69 red=0
+state: follow_wall pose: x=0.318 y=-1.550 phi=-0.601 left=125 front=70 red=0
+state: follow_wall pose: x=0.334 y=-1.561 phi=-0.606 left=151 front=69 red=0
+state: follow_wall pose: x=0.350 y=-1.572 phi=-0.649 left=173 front=69 red=0
+state change: follow_wall -> scan
+state: scan pose: x=0.362 y=-1.582 phi=-0.664 left=206 front=65 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-0.401 left=147 front=66 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-0.139 left=100 front=125 red=0
+state: scan pose: x=0.362 y=-1.582 phi=0.123 left=71 front=180 red=0
+state: scan pose: x=0.362 y=-1.582 phi=0.385 left=66 front=208 red=0
+state: scan pose: x=0.362 y=-1.582 phi=0.646 left=68 front=177 red=0
+state: scan pose: x=0.362 y=-1.581 phi=0.909 left=63 front=206 red=0
+state: scan pose: x=0.362 y=-1.582 phi=1.171 left=65 front=179 red=0
+state: scan pose: x=0.362 y=-1.582 phi=1.433 left=65 front=125 red=0
+state: scan pose: x=0.362 y=-1.581 phi=1.694 left=62 front=72 red=0
+state: scan pose: x=0.362 y=-1.582 phi=1.955 left=69 front=71 red=0
+state: scan pose: x=0.362 y=-1.582 phi=2.216 left=64 front=66 red=0
+state: scan pose: x=0.362 y=-1.581 phi=2.479 left=63 front=67 red=0
+state: scan pose: x=0.362 y=-1.582 phi=2.741 left=74 front=74 red=0
+state: scan pose: x=0.362 y=-1.582 phi=3.003 left=65 front=70 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-3.019 left=67 front=72 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-2.758 left=68 front=72 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-2.496 left=69 front=65 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-2.234 left=62 front=70 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-1.972 left=97 front=65 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-1.710 left=137 front=70 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-1.449 left=188 front=74 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-1.188 left=185 front=68 red=0
+state: scan pose: x=0.362 y=-1.582 phi=-0.925 left=143 front=68 red=0
+state change: scan -> follow_wall
+state: follow_wall pose: x=0.365 y=-1.584 phi=-0.710 left=126 front=122 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=0.366 y=-1.585 phi=-0.945 left=197 front=75 red=0
+state: turn_-90 pose: x=0.366 y=-1.585 phi=-1.207 left=230 front=71 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=0.367 y=-1.593 phi=-1.424 left=233 front=67 red=0
+state: follow_wall pose: x=0.369 y=-1.612 phi=-1.539 left=170 front=76 red=0
+state: follow_wall pose: x=0.369 y=-1.631 phi=-1.570 left=134 front=70 red=0
+state: follow_wall pose: x=0.369 y=-1.650 phi=-1.556 left=115 front=66 red=0
+state: follow_wall pose: x=0.370 y=-1.670 phi=-1.527 left=100 front=74 red=0
+state: follow_wall pose: x=0.371 y=-1.689 phi=-1.479 left=91 front=69 red=0
+state: follow_wall pose: x=0.374 y=-1.708 phi=-1.410 left=81 front=73 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=0.377 y=-1.727 phi=-1.328 left=80 front=137 red=0
+state: turn_-90 pose: x=0.377 y=-1.726 phi=-1.593 left=66 front=154 red=0
+state: turn_-90 pose: x=0.377 y=-1.726 phi=-1.855 left=67 front=136 red=0
+state: turn_-90 pose: x=0.377 y=-1.727 phi=-2.117 left=75 front=106 red=0
+state change: turn_-90 -> follow_wall
+state: follow_wall pose: x=0.370 y=-1.737 phi=-2.171 left=112 front=127 red=0
+state change: follow_wall -> turn_-90
+state: turn_-90 pose: x=0.368 y=-1.739 phi=-2.404 left=192 front=64 red=0

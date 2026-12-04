@@ -1,0 +1,2 @@
+RESULT: success | goal_time: 760.416 | end: 760.416 | path: 24.276 m
+Console log: /home/sathwik/robot_grader/work/runs/cmp_step4a_smooth/webots_output.txt

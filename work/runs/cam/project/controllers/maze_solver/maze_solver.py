@@ -1,3 +1,4 @@
+import numpy as np
 from controller import Robot
 robot = Robot()
 ts = int(robot.getBasicTimeStep())
@@ -9,20 +10,19 @@ while robot.step(ts) != -1:
     n += 1
     if n == 10:
         img = cam.getImage()
-        red, ratios = [], []
+        cnt = sx = 0
         for j in range(H):
             for i in range(W):
                 r = cam.imageGetRed(img, W, i, j)
-                g = cam.imageGetGreen(img, W, i, j)
-                b = cam.imageGetBlue(img, W, i, j)
-                if r > 50 and g < 0.45 * r and b < 0.45 * r:
-                    red.append((i, j, r, g, b))
-                elif r > 50:
-                    ratios.append(max(g, b) / r)
-        if red:
-            k = len(red)
-            print(f'cam red_px={k} cx={sum(p[0] for p in red)/k:.1f} cy={sum(p[1] for p in red)/k:.1f} '
-                  f'meanRGB=({sum(p[2] for p in red)/k:.0f},{sum(p[3] for p in red)/k:.0f},{sum(p[4] for p in red)/k:.0f})')
-        else:
-            print('cam red_px=0')
-        print(f'cam nonred: closest-to-red ratio max(g,b)/r = {min(ratios) if ratios else -1:.2f}')
+                if r > 50:
+                    g = cam.imageGetGreen(img, W, i, j)
+                    b = cam.imageGetBlue(img, W, i, j)
+                    if g < 0.45 * r and b < 0.45 * r:
+                        cnt += 1
+                        sx += i
+        a = np.frombuffer(img, dtype=np.uint8).reshape(H, W, 4).astype(np.int16)
+        bb, gg, rr = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+        m = (rr > 50) & (gg < 0.45 * rr) & (bb < 0.45 * rr)
+        cx_loop = (sx / cnt) if cnt else -1
+        cx_np = float(np.nonzero(m)[1].mean()) if m.any() else -1
+        print(f'cam loop={cnt} cx={cx_loop:.2f} | numpy={int(m.sum())} cx={cx_np:.2f}')

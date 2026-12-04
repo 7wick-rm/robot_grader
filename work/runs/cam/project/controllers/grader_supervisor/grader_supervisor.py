@@ -1,16 +1,21 @@
-"""Grading supervisor: logs ground truth and ends the simulation."""
+"""Grading supervisor v2: ground-truth log, periodic saves, stuck detection."""
 import json
 import math
 import os
 
 from controller import Supervisor
 
-# World-specific constants (Lab 7 maze, red tunnel region)
-GOAL_X_MIN, GOAL_X_MAX, GOAL_Y_HALF = 1.13, 1.63, 0.2
+# World-specific (Lab 7 maze). The tunnel is a half-pipe along x:
+# x in [1.13, 1.63], |y| < 0.2. Success = robot centre reaches its middle.
+TUNNEL_X_MIN, TUNNEL_X_MAX, TUNNEL_Y_HALF = 1.13, 1.63, 0.2
+GOAL_X = 1.38
 
-MAX_TIME = float(os.environ.get("GRADER_MAX_TIME", "120"))  # simulated seconds
+MAX_TIME = float(os.environ.get("GRADER_MAX_TIME", "120"))     # simulated seconds
+STUCK_WINDOW = float(os.environ.get("GRADER_STUCK_S", "30"))   # simulated seconds
 OUT = os.environ.get("GRADER_RESULTS", "results.json")
-LOG_PERIOD = 0.1  # seconds of simulated time
+STUCK_DIST = 0.03      # m: less movement than this within STUCK_WINDOW = stuck
+LOG_PERIOD = 0.1       # s
+SAVE_PERIOD = 5.0      # s
 
 sup = Supervisor()
 dt = int(sup.getBasicTimeStep())
@@ -18,10 +23,23 @@ robot = sup.getFromDef("E_PUCK")
 trans = robot.getField("translation")
 
 poses = []
-status = "timeout"
+status = "running"
 goal_time = None
-last_log = -1.0
+enter_time = None
+t = 0.0
 
+
+def save():
+    length = sum(math.hypot(b[1] - a[1], b[2] - a[2]) for a, b in zip(poses, poses[1:]))
+    data = {"status": status, "goal_time": goal_time, "enter_time": enter_time,
+            "end_time": round(t, 3), "path_length_m": round(length, 3), "poses": poses}
+    with open(OUT + ".tmp", "w") as f:
+        json.dump(data, f)
+    os.replace(OUT + ".tmp", OUT)
+
+
+last_log = last_save = -1e9
+ref_xy, ref_t = None, 0.0
 while sup.step(dt) != -1:
     t = sup.getTime()
     x, y, _ = trans.getSFVec3f()
@@ -30,15 +48,23 @@ while sup.step(dt) != -1:
     if t - last_log >= LOG_PERIOD:
         poses.append([round(t, 3), round(x, 4), round(y, 4), round(yaw, 4)])
         last_log = t
-    if GOAL_X_MIN <= x <= GOAL_X_MAX and abs(y) <= GOAL_Y_HALF:
+    if ref_xy is None or math.hypot(x - ref_xy[0], y - ref_xy[1]) > STUCK_DIST:
+        ref_xy, ref_t = (x, y), t
+    inside = TUNNEL_X_MIN <= x <= TUNNEL_X_MAX and abs(y) <= TUNNEL_Y_HALF
+    if inside and enter_time is None:
+        enter_time = t
+    if inside and x >= GOAL_X:
         status, goal_time = "success", t
         break
-    if t >= MAX_TIME:
+    if t - ref_t >= STUCK_WINDOW:
+        status = "stuck"
         break
+    if t >= MAX_TIME:
+        status = "timeout"
+        break
+    if t - last_save >= SAVE_PERIOD:
+        save()
+        last_save = t
 
-length = sum(math.hypot(b[1] - a[1], b[2] - a[2]) for a, b in zip(poses, poses[1:]))
-with open(OUT, "w") as f:
-    json.dump({"status": status, "goal_time": goal_time,
-               "path_length_m": round(length, 3), "poses": poses}, f)
-
+save()
 sup.simulationQuit(0)
