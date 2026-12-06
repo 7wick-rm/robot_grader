@@ -19,6 +19,10 @@ def main():
     ap.add_argument("--wall-timeout", type=int, default=600, help="real seconds")
     ap.add_argument("--sim-time", type=float, default=120, help="simulated seconds")
     ap.add_argument("--stuck-s", type=float, default=30, help="simulated seconds")
+    ap.add_argument("--no-progress-s", type=float, default=240,
+                    help="end the run if no new area is visited for this many simulated seconds")
+    ap.add_argument("--seed", type=int, default=None, help="modify the maze walls (seeded)")
+    ap.add_argument("--gui", action="store_true", help="open the Webots window (close it to finish)")
     ap.add_argument("--start", default=None,
                     help="x,y,yaw start pose; for negatives use --start=-1.5,0,0")
     a = ap.parse_args()
@@ -46,19 +50,28 @@ def main():
         old = "translation -1.5 0 0.001"
         assert old in text, "start translation not found"
         text = text.replace(old, f"translation {sx} {sy} 0.001\n  rotation 0 0 1 {syaw}", 1)
+    if a.seed is not None:
+        from mutate_maze import mutate_world
+        text, notes = mutate_world(text, a.seed)
+        (out / "maze_mutations.txt").write_text("\n".join(notes) + "\n")
+        print("maze seed", a.seed, "->", "; ".join(notes))
     world.write_text(text)
 
     results = out / "results.json"
     log = out / "webots_output.txt"
     env = dict(os.environ, GRADER_RESULTS=str(results),
-               GRADER_MAX_TIME=str(a.sim_time), GRADER_STUCK_S=str(a.stuck_s))
+               GRADER_MAX_TIME=str(a.sim_time), GRADER_STUCK_S=str(a.stuck_s),
+               GRADER_NOPROGRESS_S=str(a.no_progress_s),
+               GRADER_PAUSE_AT_END="1" if a.gui else "0")
     cmd = ["xvfb-run", "-a", "webots", "--mode=fast", "--no-rendering",
            "--batch", "--stdout", "--stderr", str(world)]
+    if a.gui:
+        cmd = ["webots", "--mode=fast", "--batch", "--stdout", "--stderr", str(world)]
     with open(log, "w") as lf:
         p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT,
                              env=env, start_new_session=True)
         try:
-            p.wait(timeout=a.wall_timeout)
+            p.wait(timeout=None if a.gui else a.wall_timeout)
             run_status = "finished"
         except subprocess.TimeoutExpired:
             os.killpg(os.getpgid(p.pid), signal.SIGKILL)

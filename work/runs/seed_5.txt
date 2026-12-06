@@ -1,0 +1,3 @@
+maze seed 5 -> added horizontal wall, length 0.5 m, centre (1.65, 0.40); removed wall at (0.63, 0.75); moved wall by -0.25 m in y
+RESULT: success | goal_time: 473.024 | end: 473.024 | path: 20.405 m
+Console log: /home/sathwik/robot_grader/work/runs/seed_5/webots_output.txt

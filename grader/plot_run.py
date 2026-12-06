@@ -35,7 +35,7 @@ ax.plot(poses[-1][1], poses[-1][2], "kx", ms=10, mew=2, label="end")
 # controller prints one state line every 10 steps (assumes 32 ms time step)
 colors = {"find_wall": "tab:blue", "follow_wall": "tab:green",
           "turn_-90": "tab:orange", "curve_+90": "tab:purple",
-          "scan": "tab:cyan", "approach_tunnel": "tab:red", "back_off": "k"}
+          "scan": "tab:cyan", "approach_tunnel": "tab:red", "back_off": "k", "dock_adv": "tab:pink", "dock_turn1": "tab:pink", "dock_side": "tab:pink", "dock_turn2": "tab:pink", "dock_in": "tab:olive", "docked": "k", "unjam": "tab:brown"}
 shown = set()
 for k, m in enumerate(re.finditer(r"state: (\S+) (?:t=([\d.]+) )?pose:", log), 1):
     t = float(m.group(2)) if m.group(2) else k * 10 * 0.032

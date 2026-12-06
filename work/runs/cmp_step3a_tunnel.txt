@@ -1,2 +1,0 @@
-RESULT: wall_timeout | goal_time: None | end: 200.992 | path: 6.097 m
-Console log: /home/sathwik/robot_grader/work/runs/cmp_step3a_tunnel/webots_output.txt
