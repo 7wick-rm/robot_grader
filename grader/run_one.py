@@ -1,6 +1,8 @@
-"""Run one submission headless in Webots and collect ground-truth results."""
-import argparse, json, os, re, shutil, signal, subprocess
+"""Run one Lab 7 submission headless in Webots and collect ground-truth results."""
+import argparse, json, os, re, shutil
 from pathlib import Path
+
+from webots_runner import launch
 
 SUPERVISOR_NODE = '''
 Robot {
@@ -61,25 +63,9 @@ def main():
 
     results = out / "results.json"
     log = out / "webots_output.txt"
-    env = dict(os.environ, GRADER_RESULTS=str(results),
-               GRADER_MAX_TIME=str(a.sim_time), GRADER_STUCK_S=str(a.stuck_s),
-               GRADER_NOPROGRESS_S=str(a.no_progress_s),
-               GRADER_PAUSE_AT_END="1" if a.gui else "0")
-    cmd = ["xvfb-run", "-a", "webots", "--mode=fast", "--no-rendering",
-           "--batch", "--stdout", "--stderr", str(world)]
-    if a.gui:
-        cmd = ["webots", "--mode=fast", "--batch", "--stdout", "--stderr", str(world)]
-    elif a.real_display:
-        cmd = ["webots", "--mode=fast", "--no-rendering", "--minimize", "--batch", "--stdout", "--stderr", str(world)]
-    with open(log, "w") as lf:
-        p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT,
-                             env=env, start_new_session=True)
-        try:
-            p.wait(timeout=None if a.gui else a.wall_timeout)
-            run_status = "finished"
-        except subprocess.TimeoutExpired:
-            os.killpg(os.getpgid(p.pid), signal.SIGKILL)
-            run_status = "wall_timeout"
+    env = dict(GRADER_RESULTS=str(results), GRADER_MAX_TIME=str(a.sim_time), GRADER_STUCK_S=str(a.stuck_s),
+               GRADER_NOPROGRESS_S=str(a.no_progress_s), GRADER_PAUSE_AT_END="1" if a.gui else "0")
+    run_status = launch(world, log, env, a.wall_timeout, a.gui, a.real_display)
 
     log_text = log.read_text(errors="replace")
     crashed = bool(re.search(r"exited with status:\s*[1-9]", log_text)) or "Traceback" in log_text
