@@ -1,3 +1,0 @@
-maze seed 1 -> removed wall at (0.25, 0.50)
-RESULT: success | goal_time: 369.824 | end: 369.824 | path: 16.516 m
-Console log: /home/sathwik/robot_grader/work/runs/seed_1/webots_output.txt

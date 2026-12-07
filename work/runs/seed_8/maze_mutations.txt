@@ -1,2 +1,0 @@
-added horizontal wall, length 0.3 m, centre (-1.50, 0.55)
-added horizontal wall, length 0.8 m, centre (-1.45, -0.75)

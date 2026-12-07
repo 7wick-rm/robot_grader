@@ -1,3 +1,0 @@
-maze seed 4 -> added horizontal wall, length 0.3 m, centre (-0.10, -0.70)
-RESULT: success | goal_time: 467.392 | end: 467.392 | path: 20.505 m
-Console log: /home/sathwik/robot_grader/work/runs/seed_4/webots_output.txt

@@ -1,1 +1,0 @@
-removed wall at (0.00, 0.75)

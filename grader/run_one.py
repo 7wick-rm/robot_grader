@@ -17,6 +17,8 @@ def main():
     ap.add_argument("--controller", required=True, help="student .py file")
     ap.add_argument("--out", required=True, help="output folder for this run")
     ap.add_argument("--wall-timeout", type=int, default=600, help="real seconds")
+    ap.add_argument("--real-display", action="store_true", default=bool(os.environ.get("GRADER_REAL_DISPLAY")),
+                    help="run on the real X display (GPU) instead of xvfb: Mesa llvmpipe can stall for minutes on some camera views")
     ap.add_argument("--sim-time", type=float, default=120, help="simulated seconds")
     ap.add_argument("--stuck-s", type=float, default=30, help="simulated seconds")
     ap.add_argument("--no-progress-s", type=float, default=240,
@@ -67,6 +69,8 @@ def main():
            "--batch", "--stdout", "--stderr", str(world)]
     if a.gui:
         cmd = ["webots", "--mode=fast", "--batch", "--stdout", "--stderr", str(world)]
+    elif a.real_display:
+        cmd = ["webots", "--mode=fast", "--no-rendering", "--minimize", "--batch", "--stdout", "--stderr", str(world)]
     with open(log, "w") as lf:
         p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT,
                              env=env, start_new_session=True)

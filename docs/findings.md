@@ -39,3 +39,13 @@
 2. Can the pose/state print format be specified for students?
 3. Expected function name/signature for Dijkstra in Lab 9?
 4. A sample Brightspace download.
+
+## Webots rendering stall under xvfb (Mesa llvmpipe)
+Camera frames rendered by Mesa's CPU renderer (llvmpipe, used by xvfb-run) can stall for minutes on some robot
+poses (observed: one frame took 426 s, another 52 s; a later run hung for hours). The stall is one llvmpipe thread
+at 100% CPU, deterministic for a given trajectory, and not caused by the controller. softpipe cannot run Webots and
+LP_NATIVE_VECTOR_WIDTH=128 did not help. Rendering on a real GPU (Intel iGPU) has no stall and is ~7x faster
+(unmodified maze: 11 s wall instead of 75 s). run_one.py therefore has --real-display / GRADER_REAL_DISPLAY=1.
+A grading server without a GPU needs the wall timeout (already in run_one.py) and should mark such runs "wall_timeout".
+Also: a ramped wall-end arc (turn rate rising gradually) broke the tunnel docking (seeds 6, 10), so wall ends use a
+short straight advance followed by a constant-rate arc.

@@ -1,3 +1,0 @@
-maze seed 9 -> moved wall by -0.25 m in x
-RESULT: success | goal_time: 459.52 | end: 459.52 | path: 19.929 m
-Console log: /home/sathwik/robot_grader/work/runs/seed_9/webots_output.txt

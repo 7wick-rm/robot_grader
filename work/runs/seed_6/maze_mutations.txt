@@ -1,3 +1,0 @@
-removed wall at (-0.25, -0.25)
-added vertical wall, length 0.3 m, centre (0.60, -0.05)
-added horizontal wall, length 0.5 m, centre (-0.85, 0.50)
