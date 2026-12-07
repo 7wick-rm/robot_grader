@@ -49,3 +49,9 @@ LP_NATIVE_VECTOR_WIDTH=128 did not help. Rendering on a real GPU (Intel iGPU) ha
 A grading server without a GPU needs the wall timeout (already in run_one.py) and should mark such runs "wall_timeout".
 Also: a ramped wall-end arc (turn rate rising gradually) broke the tunnel docking (seeds 6, 10), so wall ends use a
 short straight advance followed by a constant-rate arc.
+
+## Known limitation (Lab 7 reference)
+When the approach to the tunnel is slightly off-centre (e.g. seed 10) the robot touches the lip of the near mouth,
+hugs the shell round to the other end and docks there. It still passes under the tunnel (382 s), just not from the
+nearest side. Aiming the approach at the dark opening instead of the red mass was tried (step4e) and made other
+mazes worse, so it was dropped.
