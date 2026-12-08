@@ -1,0 +1,19 @@
+WARNING: RectangleArena "rectangle arena" > PBRAppearance "PBRAppearance" > ImageTexture : Texture image size of '/home/sathwik/robot_grader/work/runs/l9_batch/runs/no_stop_3/project/worlds/textures/RaFLite_track.png' is not a power of two: rescaling it from 1024x674 to 1024x1024.
+INFO: solver: Starting controller: python3 -u solver.py
+INFO: lab9_supervisor: Starting controller: python3 -u lab9_supervisor.py
+Shortest Path: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (2, 9), (2, 10), (2, 11), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16), (3, 16), (4, 16), (5, 16), (6, 16), (7, 16), (8, 16), (9, 16), (10, 16), (11, 16), (12, 16)]
+first turn: straight | junctions: [('left', True, False), ('straight', True, False), ('straight', True, False), ('straight', True, False), ('straight', False, True), ('right', False, True), ('straight', False, True), ('straight', False, True), ('straight', False, True), ('end', False, False)]
+junction: left at t=1.76
+junction: straight at t=5.09
+junction: straight at t=6.78
+junction: straight at t=8.54
+junction: straight at t=11.81
+junction: right at t=20.22
+junction: straight at t=24.22
+junction: straight at t=25.98
+junction: straight at t=30.30
+junction: end at t=31.84
+goal reached at t=32.03
+goal reached at t=33.63
+INFO: solver: Terminating.
+INFO: lab9_supervisor: Terminating.

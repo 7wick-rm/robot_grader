@@ -1,0 +1,7 @@
+controller,cases_passed,grade
+reference,4/4,100.0
+early_stop,1/4,55.0
+no_costs,3/4,95.0
+no_stop,2/4,65.0
+no_turns,1/4,55.0
+too_fast,2/4,65.0
