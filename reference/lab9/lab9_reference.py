@@ -1,12 +1,10 @@
 """Lab 9 reference controller: plan a path with Dijkstra on the grid map, then drive it with a line follower
 that counts junctions and turns 90 degrees at the ones where the plan says so."""
-import heapq
 import math
-import numpy as np
-from controller import Robot
+from controller import Robot      # no NumPy / heapq: plain lists only, so the same code runs in MicroPython
 
 # ---------------- the map (from the lab) ----------------
-grid = np.array([
+grid = [
     [0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     [0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -19,20 +17,21 @@ grid = np.array([
     [0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0],
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0]])
-costs = np.ones(grid.shape, dtype=int)
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0]]
+ROWS, COLS = len(grid), len(grid[0])
+costs = [[1] * COLS for _ in range(ROWS)]
 for r, c in [(3, 0), (3, 8), (3, 16), (9, 0), (9, 8), (9, 16)]:
-    costs[r, c] = 2
+    costs[r][c] = 2
 
 START, START_HEADING, GOAL = (8, 16), 'N', (12, 16)    # where the robot is, which way it faces in the map, where to go
 
 # ---------------- Dijkstra (as in the lab notebook) ----------------
 def dijkstra(grid, costs, start, goal):
-    rows, cols = grid.shape
     visited, distances, parents = set(), {start: 0}, {start: None}
     queue = [(0, start)]
     while queue:
-        dist, node = heapq.heappop(queue)
+        dist, node = min(queue)                                  # the cheapest open cell (the grid is small, so a scan is enough)
+        queue.remove((dist, node))
         if node in visited:
             continue
         visited.add(node)
@@ -40,11 +39,11 @@ def dijkstra(grid, costs, start, goal):
             break
         for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             nb = (node[0] + dr, node[1] + dc)
-            if 0 <= nb[0] < rows and 0 <= nb[1] < cols and grid[nb] == 0:
-                if nb not in distances or dist + costs[nb] < distances[nb]:
-                    distances[nb] = dist + costs[nb]
+            if 0 <= nb[0] < ROWS and 0 <= nb[1] < COLS and grid[nb[0]][nb[1]] == 0:
+                if nb not in distances or dist + costs[nb[0]][nb[1]] < distances[nb]:
+                    distances[nb] = dist + costs[nb[0]][nb[1]]
                     parents[nb] = node
-                    heapq.heappush(queue, (distances[nb], nb))
+                    queue.append((distances[nb], nb))
     path, node = [], goal
     while node is not None:
         if node not in parents:
@@ -58,7 +57,7 @@ HEADINGS = 'NESW'
 STEP = {'N': (-1, 0), 'E': (0, 1), 'S': (1, 0), 'W': (0, -1)}
 
 def free(cell):
-    return 0 <= cell[0] < grid.shape[0] and 0 <= cell[1] < grid.shape[1] and grid[cell] == 0
+    return 0 <= cell[0] < ROWS and 0 <= cell[1] < COLS and grid[cell[0]][cell[1]] == 0
 
 def turn_between(h_from, h_to):
     return ['straight', 'right', 'around', 'left'][(HEADINGS.index(h_to) - HEADINGS.index(h_from)) % 4]
@@ -66,10 +65,10 @@ def turn_between(h_from, h_to):
 def plan_events(path, heading):
     """Returns (first_turn, events). first_turn: turn to make on the spot before driving. events: one entry
     (turn, bar_left, bar_right) per junction on the way (a junction = a side line or a turn), the last one is 'stop'
-    (or 'end' when the goal is the end of a line)."""
+    (or 'end' when the goal is the end of a line). cells[k] = index in `path` of the cell where events[k] happens."""
     heads = [next(h for h, s in STEP.items() if s == (b[0] - a[0], b[1] - a[1])) for a, b in zip(path, path[1:])]
     first_turn = turn_between(heading, heads[0]) if heads else 'straight'
-    events = []
+    events, cells = [], []
     for i in range(1, len(path)):
         h_in, cell = heads[i - 1], path[i]
         h_out = heads[i] if i < len(heads) else None
@@ -80,9 +79,11 @@ def plan_events(path, heading):
         if h_out is None:
             ahead = free((cell[0] + STEP[h_in][0], cell[1] + STEP[h_in][1]))
             events.append(('stop' if (bar_l or bar_r or ahead) else 'end', bool(bar_l), bool(bar_r)))
+            cells.append(i)
         elif h_out != h_in or bar_l or bar_r:
             events.append((turn_between(h_in, h_out), bool(bar_l), bool(bar_r)))
-    return first_turn, events
+            cells.append(i)
+    return first_turn, events, cells
 
 # ---------------- robot ----------------
 MAX_SPEED, R, D = 6.28, 0.0205, 0.052
@@ -91,7 +92,7 @@ DARK_BELOW = 600            # ground sensor reading below this = black line (flo
 BAR_MIN = 0.010          # m of travel a side sensor must stay on a bar (the bar is ~16 mm wide; line drift is shorter)
 MIN_GAP = 0.04              # m: no new junction this soon after the last one
 ADVANCE = 0.022             # m: from the end of the bar (seen by the sensors, 3 cm ahead of the wheels) to the junction centre
-FRONT_STOP = 110            # front proximity reading = wall at the end of a line
+FRONT_STOP = 110            # front proximity reading = wall at the end of a line, or an obstacle on it
 
 robot = Robot()
 timestep = int(robot.getBasicTimeStep())
@@ -108,8 +109,9 @@ for m in motors:
 
 path = dijkstra(grid, costs, START, GOAL)
 print('Shortest Path:', path)
-first_turn, events = plan_events(path, START_HEADING)
+first_turn, events, cells = plan_events(path, START_HEADING)
 print('first turn:', first_turn, '| junctions:', events)
+plan_grid, last, seen = [row[:] for row in grid], 0, False           # plan_grid: the map as the robot learns it (obstacles marked); last: path index of the last junction passed
 
 state = 'turn' if first_turn != 'straight' else 'follow'
 turn, turn_angle, turned = first_turn, 0.0, 0.0
@@ -130,7 +132,24 @@ while robot.step(timestep) != -1:
 
     # ---- think ----
     u = w = 0.0
-    if state == 'follow':
+    if state == 'follow' and events and events[0][0] != 'end' and front > FRONT_STOP and not seen:
+        # obstacle on the line before the next junction: block that cell, turn back to the last junction, replan from there
+        cell = path[last + 1] if last + 1 < cells[0] else path[cells[0]]
+        plan_grid[cell[0]][cell[1]] = 1
+        new = dijkstra(plan_grid, costs, path[last], GOAL)
+        print(f'obstacle at {cell}, t={robot.getTime():.2f}')
+        if not new:
+            print('no route to the goal')
+            state = 'done'
+        else:
+            print('Replanned Path:', new)
+            path = [cell] + new                                          # the robot is virtually on `cell`, facing back towards the last junction
+            back = next(h for h, s in STEP.items() if s == (new[0][0] - cell[0], new[0][1] - cell[1]))
+            _, events, cells = plan_events(path, back)
+            last, state, turn, turned, seen = 0, 'turn', 'around', 0.0, True     # seen: ignore the obstacle behind us until it is out of sight
+            since, bar_dist = 0.0, [0.0, 0.0]
+    elif state == 'follow':
+        seen = seen and front > FRONT_STOP
         if not events:
             state = 'done'
         else:
@@ -149,6 +168,7 @@ while robot.step(timestep) != -1:
                     bar_dist = [0.0, 0.0]
             if passed:
                 events.pop(0)
+                last = cells.pop(0)
                 print(f'junction: {kind} at t={robot.getTime():.2f}')
                 since, advanced = 0.0, 0.0
                 if kind == 'end':

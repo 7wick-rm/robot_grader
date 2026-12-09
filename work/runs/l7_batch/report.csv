@@ -1,0 +1,19 @@
+controller,seed,status,goal_time,score,failed
+reference,0,success,457.312,100,
+reference,6,success,273.088,100,
+reference,10,success,381.632,100,
+no_goto,0,success,457.312,90,go_to_goal
+no_goto,6,success,273.088,90,go_to_goal
+no_goto,10,success,381.632,90,go_to_goal
+no_pose_print,0,success,457.312,85,pose_printed; pose_plausible
+no_pose_print,6,success,273.088,85,pose_printed; pose_plausible
+no_pose_print,10,success,381.632,85,pose_printed; pose_plausible
+no_scan,0,timeout,,50,mission
+no_scan,6,no_progress,,50,mission
+no_scan,10,timeout,,50,mission
+no_state_print,0,success,457.312,80,state_printed; go_to_goal
+no_state_print,6,success,273.088,80,state_printed; go_to_goal
+no_state_print,10,success,381.632,80,state_printed; go_to_goal
+wrong_pose,0,success,457.312,90,pose_plausible
+wrong_pose,6,success,273.088,90,pose_plausible
+wrong_pose,10,success,381.632,90,pose_plausible

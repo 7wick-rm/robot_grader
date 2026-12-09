@@ -1,0 +1,44 @@
+WARNING: RectangleArena "rectangle arena" > PBRAppearance "PBRAppearance" > ImageTexture : Texture image size of '/home/sathwik/robot_grader/work/runs/l9_ch/runs/replan_same_4/project/worlds/textures/RaFLite_track.png' is not a power of two: rescaling it from 1024x674 to 1024x1024.
+INFO: solver: Starting controller: python3 -u solver.py
+INFO: lab9_supervisor: Starting controller: python3 -u lab9_supervisor.py
+Shortest Path: [(8, 16), (7, 16), (6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+first turn: straight | junctions: [('left', True, False), ('stop', True, True)]
+junction: left at t=1.50
+obstacle at (6, 15), t=5.63
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=10.02
+obstacle at (6, 15), t=15.26
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=19.68
+obstacle at (6, 15), t=24.93
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=29.34
+obstacle at (6, 15), t=34.59
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=38.98
+obstacle at (6, 15), t=44.22
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=48.64
+obstacle at (6, 15), t=53.92
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=58.30
+obstacle at (6, 15), t=63.55
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=68.00
+obstacle at (6, 15), t=73.31
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=77.79
+obstacle at (6, 15), t=83.10
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=87.55
+obstacle at (6, 15), t=92.86
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=97.34
+obstacle at (6, 15), t=102.66
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=107.10
+obstacle at (6, 15), t=112.38
+Replanned Path: [(6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+junction: around at t=116.83
+INFO: solver: Terminating.
+INFO: lab9_supervisor: Terminating.

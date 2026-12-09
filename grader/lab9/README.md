@@ -13,6 +13,11 @@ Run
     python3 grader/lab9/run_lab9.py --world work/lab9_world --controller reference/lab9/lab9_reference.py --out work/runs/l9 --start 8,16,N --goal 12,16
     python3 grader/lab9/run_batch.py --world work/lab9_world --out work/runs/l9_batch --variants [student.py ...]
 
+Challenges (optional, `--challenge`): Challenge 1 puts a 3 x 3 x 6 cm block on the planned route (`run_lab9.py --obstacle ROW,COL`); the controller must
+turn back, print `Replanned Path: [(r, c), ...]` (from the junction it replans from to the goal), avoid the cube and reach the goal. Challenge 2
+(Dijkstra in MicroPython) is checked statically: no NumPy / unsupported imports. The reference keeps the map in plain lists for that reason.
+Obstacles must sit >= 11 cm from the nearest junction: the e-puck only sees ~3 cm ahead, so it needs room to stop and turn.
+
 A student controller must print `Shortest Path: [(r, c), ...]` (grid cells, start first). Start cell / heading come from the
 world (the grader places the robot); the goal is whatever the controller plans to.
 

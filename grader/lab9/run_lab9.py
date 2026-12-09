@@ -6,11 +6,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from lab9_map import cell_xy, HEADING_YAW          # noqa: E402
-from check import judge                             # noqa: E402
+from check import judge, micropython_check                            # noqa: E402
 sys.path.insert(0, str(HERE.parent))
 from webots_runner import launch                    # noqa: E402
 
 SUPERVISOR_NODE = '\nRobot {\n  name "grader"\n  controller "lab9_supervisor"\n  supervisor TRUE\n}\n'
+OBSTACLE_NODE = ('\nSolid {\n  translation %.4f %.4f 0.03\n  name "obstacle"\n  children [ Shape { appearance PBRAppearance { baseColor 1 1 1 roughness 1 metalness 0 } '
+                 'geometry Box { size 0.03 0.03 0.06 } } ]\n  boundingObject Box { size 0.03 0.03 0.06 }\n}\n')   # a 3 x 3 x 6 cm block the proximity sensors can see
 
 
 def cell(s):
@@ -24,6 +26,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--start", default="8,16,N", help="row,col,heading the robot starts on (N = up in the image)")
     ap.add_argument("--goal", default="12,16", help="row,col; patched into the controller if it has a GOAL line")
+    ap.add_argument("--obstacle", action="append", default=[], help="row,col of a grid cell to put a 3 x 3 x 6 cm block on (Challenge 1); can be repeated")
     ap.add_argument("--sim-time", type=float, default=120)
     ap.add_argument("--wall-timeout", type=int, default=300)
     ap.add_argument("--real-display", action="store_true", default=bool(os.environ.get("GRADER_REAL_DISPLAY")))
@@ -53,7 +56,8 @@ def main():
     x, y = max(-0.56, min(0.56, x)), max(-0.36, min(0.36, y))      # a line end lies at the arena wall: keep the robot body inside
     t = re.sub(r"(DEF E_PUCK E-puck \{\s*\n\s*)translation [^\n]*\n\s*rotation [^\n]*",
                rf"\1translation {x:.5f} {y:.5f} 0\n  rotation 0 0 1 {HEADING_YAW[h]:.5f}", t, count=1)
-    world.write_text(t + SUPERVISOR_NODE)
+    blocked = [cell(o) for o in a.obstacle]
+    world.write_text(t + SUPERVISOR_NODE + "".join(OBSTACLE_NODE % cell_xy(b) for b in blocked))
 
     results, log = out / "results.json", out / "webots_output.txt"
     env = dict(os.environ, GRADER_RESULTS=str(results), GRADER_MAX_TIME=str(a.sim_time),
@@ -63,7 +67,8 @@ def main():
     if not results.exists():
         print("NO RESULT FILE, see", log)
         return
-    verdict = judge(json.loads(results.read_text()), log.read_text(errors="replace"), start, goal)
+    verdict = judge(json.loads(results.read_text()), log.read_text(errors="replace"), start, goal, blocked)
+    verdict.update(micropython_check(Path(a.controller).read_text()))
     (out / "verdict.json").write_text(json.dumps(verdict, indent=1, default=list))
     print(json.dumps(verdict, default=list))
     print("RESULT:", "success" if verdict["success"] else "fail")

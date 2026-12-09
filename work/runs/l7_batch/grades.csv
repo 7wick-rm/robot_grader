@@ -1,0 +1,7 @@
+controller,missions_passed,grade
+reference,3/3,100.0
+no_goto,3/3,90.0
+no_pose_print,3/3,85.0
+no_scan,0/3,50.0
+no_state_print,3/3,80.0
+wrong_pose,3/3,90.0

@@ -1,0 +1,11 @@
+WARNING: RectangleArena "rectangle arena" > PBRAppearance "PBRAppearance" > ImageTexture : Texture image size of '/home/sathwik/robot_grader/work/runs/l9_ch/runs/no_turns_4/project/worlds/textures/RaFLite_track.png' is not a power of two: rescaling it from 1024x674 to 1024x1024.
+INFO: solver: Starting controller: python3 -u solver.py
+INFO: lab9_supervisor: Starting controller: python3 -u lab9_supervisor.py
+Shortest Path: [(8, 16), (7, 16), (6, 16), (6, 15), (6, 14), (6, 13), (6, 12), (6, 11), (6, 10), (6, 9), (6, 8)]
+first turn: straight | junctions: [('straight', True, False), ('stop', True, True)]
+junction: straight at t=1.50
+junction: stop at t=3.23
+goal reached at t=4.83
+goal reached at t=6.43
+INFO: solver: Terminating.
+INFO: lab9_supervisor: Terminating.

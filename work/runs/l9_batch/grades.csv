@@ -1,0 +1,10 @@
+controller,cases_passed,grade,challenge1_replan,challenge2_numpy_free
+reference,4/4,100.0,100.0,True
+early_stop,1/4,55.0,73.3,True
+no_costs,3/4,95.0,90.0,True
+no_replan,4/4,100.0,20.0,True
+no_stop,2/4,65.0,70.0,True
+no_turns,1/4,55.0,53.3,True
+replan_same,4/4,100.0,40.0,True
+too_fast,2/4,75.0,90.0,True
+uses_numpy,4/4,100.0,100.0,False

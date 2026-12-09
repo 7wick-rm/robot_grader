@@ -31,13 +31,15 @@ for m in (left_motor, right_motor):
 
 # ---------------- tuning ----------------
 U_FIND, U_FOLLOW, U_ARC, U_DOCK = 0.06, 0.06, 0.05, 0.06      # m/s
+GOAL_AHEAD, GOAL_TOL = 1.2, 0.05                 # go_to_goal: waypoint this far ahead of the current pose, reached within this [m]
+KP_H, KI_H, KD_H, K_DIST = 2.0, 0.1, 0.2, 1.0   # go_to_goal: heading PID gains, speed per metre of distance
 W_TURN, W_ARC, W_MAX = 1.0, 1.0, 1.0                          # rad/s
 GAP_TARGET, KP_GAP, KD_GAP, W_TOWARD_MAX = 2.0, 0.6, 0.55, 0.5
 GAP_ALPHA, GAP_FAR, D_WINDOW = 0.35, 3.6, 5
 GAP_TABLE = [(0.0, 1127.0), (0.6, 346.0), (1.4, 181.0), (2.1, 128.0), (2.9, 100.0), (3.3, 80.0)]   # (cm, ps5 reading)
 FRONT_START, FRONT_TH = 90, 130          # front reading: start easing into a right turn / wall ahead
 LEFT_LOST_TH, LEFT_FOUND_TH, LOST_STEPS = 80, 100, 20
-ADVANCE_STEPS, CURVE_ANGLE = 35, 3.5   # round a wall end: drive on, then arc left (200 deg wraps a wall tip)
+ADVANCE_STEPS, CURVE_ANGLE = 35, 3.5            # round a wall end: drive on, then arc left (200 deg wraps a wall tip)
 CURVE_MIN, CURVE_MAX = ADVANCE_STEPS + 10, ADVANCE_STEPS + 120
 TURN_MIN, TURN_MAX = 25, 120
 SCAN_PERIOD, SCAN_MAX, W_SCAN = int(30 / dt), 600, 1.5
@@ -81,8 +83,10 @@ def look():
             int((red & (r <= DARK_R)).sum()), len(light), light.mean() if len(light) else None)
 
 
-state, state_steps, cam_on = 'find_wall', 0, False
-x, y, yaw = -1.5, 0.0, 0.0    # start pose from the world file; yaw = gyro heading, not wrapped
+state, state_steps, cam_on = 'go_to_goal', 0, False
+x, y, yaw = -1.5, 0.0, 0.0   # start pose from the world file; yaw = gyro heading, not wrapped
+goal_x, goal_y = x + GOAL_AHEAD * math.cos(yaw), y + GOAL_AHEAD * math.sin(yaw)   # first waypoint: straight ahead, towards the maze
+e_int, e_prev = 0.0, 0.0
 old_enc, gap_f, gap_hist = None, GAP_FAR, []
 lost_steps, since_scan = 0, 0
 lost_dist, gap_good = 0.0, 2.0
@@ -159,7 +163,7 @@ while robot.step(timestep) != -1:
             new = 'turn_-90'                              # touching the shell: hug it round to its rim
         elif state_steps > 30 and red_n < RED_MIN_PX:
             new = 'follow_wall'
-    elif state == 'find_wall':
+    elif state == 'go_to_goal':
         if front_blocked:
             new = 'turn_-90'
     elif state == 'follow_wall':
@@ -198,8 +202,16 @@ while robot.step(timestep) != -1:
 
     # ---- think: behaviour of the active state ----
     pd = clamp(KP_GAP * (gap_f - GAP_TARGET) + KD_GAP * gap_rate, -W_MAX, W_TOWARD_MAX)
-    if state == 'find_wall':
-        u_t, w_t = U_FIND, 0.0
+    if state == 'go_to_goal':                              # PID go-to-goal on the odometry pose: speed from distance, turn rate from heading error
+        dx, dy = goal_x - x, goal_y - y
+        if math.hypot(dx, dy) < GOAL_TOL:                  # waypoint reached without meeting a wall: next one, further ahead
+            goal_x, goal_y = x + GOAL_AHEAD * math.cos(yaw), y + GOAL_AHEAD * math.sin(yaw)
+            dx, dy = goal_x - x, goal_y - y
+        e = (math.atan2(dy, dx) - yaw + math.pi) % (2 * math.pi) - math.pi
+        e_int = clamp(e_int + e * dt, -0.5, 0.5)
+        w_t = clamp(KP_H * e + KI_H * e_int + KD_H * (e - e_prev) / dt, -W_MAX, W_MAX)
+        e_prev = e
+        u_t = min(U_FIND, K_DIST * math.hypot(dx, dy)) * max(0.0, math.cos(e))
     elif state == 'follow_wall':                           # hug the wall; ease into a right turn when a wall is ahead
         ease = clamp((front - FRONT_START) / (FRONT_TH - FRONT_START), 0.0, 1.0)
         u_t, w_t = U_FOLLOW * (1 - ease), pd * (1 - ease) - W_TURN * ease

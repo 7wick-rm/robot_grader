@@ -1,0 +1,115 @@
+{
+ "expected_cost": 8,
+ "printed_path": [
+  [
+   4,
+   16
+  ],
+  [
+   4,
+   15
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   4,
+   13
+  ],
+  [
+   4,
+   12
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "path_valid": true,
+ "path_cost": 8,
+ "path_optimal": true,
+ "final_error_m": 0.2452,
+ "reached_goal": false,
+ "replan_printed": true,
+ "replanned_path": [
+  [
+   4,
+   16
+  ],
+  [
+   5,
+   16
+  ],
+  [
+   6,
+   16
+  ],
+  [
+   6,
+   15
+  ],
+  [
+   6,
+   14
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "replan_valid": true,
+ "replan_optimal": true,
+ "min_clearance_m": 0.06,
+ "no_collision": true,
+ "on_line_fraction": 0.329,
+ "max_off_line_m": 0.245,
+ "drive_time_s": 23.4,
+ "status": "finished",
+ "success": false,
+ "micropython_ok": true,
+ "imports": [
+  "controller",
+  "math"
+ ]
+}
